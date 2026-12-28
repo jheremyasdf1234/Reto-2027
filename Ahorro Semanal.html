@@ -1,0 +1,2564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahorro Semanal — 52 Semanas, Especial, Trote &amp; Libros</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #050810;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(16, 185, 129, 0.14) 0px, transparent 48%),
+        radial-gradient(at 100% 0%, rgba(6, 182, 212, 0.14) 0px, transparent 48%),
+        radial-gradient(at 50% 100%, rgba(99, 102, 241, 0.12) 0px, transparent 52%);
+      background-attachment: fixed;
+      color: #f8fafc;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.65);
+    }
+    .neon-bar-emerald {
+      background: linear-gradient(90deg, #10b981 0%, #06b6d4 55%, #34d399 100%);
+      box-shadow: 0 0 16px rgba(16, 185, 129, 0.55), 0 0 28px rgba(6, 182, 212, 0.3);
+    }
+    .neon-bar-amber {
+      background: linear-gradient(90deg, #f59e0b 0%, #06b6d4 100%);
+      box-shadow: 0 0 12px rgba(245, 158, 11, 0.45);
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade-in {
+      animation: fadeIn 0.2s ease-out;
+    }
+    input[type="date"],
+    input[type="time"],
+    select {
+      color-scheme: dark;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .print-card, .glass-panel {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="text-slate-100 min-h-screen antialiased">
+
+  <!-- Pantalla de bloqueo por PIN (1010) -->
+  <div id="pinLockScreen" class="fixed inset-0 z-50 flex items-center justify-center bg-[#050810]/95 backdrop-blur-md p-4 no-print" style="display: flex;">
+    <div class="glass-panel w-full max-w-xs rounded-2xl border border-cyan-400/30 p-6 text-center shadow-2xl animate-fade-in">
+      <div class="mx-auto mb-3 w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-500 text-slate-950 flex items-center justify-center shadow-lg shadow-emerald-500/25">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+      </div>
+      <h2 class="text-lg font-extrabold text-white tracking-tight">Ahorro Semanal</h2>
+      <p class="mt-1 text-xs text-slate-400">Ingresa tu clave de acceso (4 dígitos)</p>
+      <input
+        id="pinInput"
+        type="password"
+        inputmode="numeric"
+        maxlength="4"
+        placeholder="••••"
+        autocomplete="off"
+        class="mt-4 w-full rounded-xl border border-slate-700 bg-slate-900/90 px-4 py-3 text-center text-2xl font-bold tracking-[0.45em] text-white placeholder-slate-600 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+      />
+      <p id="pinError" class="mt-2 hidden text-xs font-semibold text-rose-400">Clave incorrecta</p>
+      <button
+        id="pinSubmit"
+        type="button"
+        class="mt-4 w-full rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-emerald-500/20 hover:opacity-95 transition cursor-pointer"
+      >
+        Entrar
+      </button>
+    </div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- Encabezado principal -->
+    <header class="flex flex-col gap-4 mb-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500 to-cyan-500 text-slate-950 flex items-center justify-center shadow-lg shadow-emerald-500/25 shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">Ahorro Semanal</h1>
+              <span id="cloudStatusBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-800/90 text-slate-300 border border-white/10">
+                <span id="cloudStatusDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+                <span id="cloudStatusText">Nube: Local</span>
+              </span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-400 font-medium mt-0.5">Finanzas personales (52 sem / Especial), trote semanal y libros leídos</p>
+          </div>
+        </div>
+
+        <!-- Botones de acción en cabecera -->
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button id="btnOpenCloudModal" type="button" class="px-3 py-2 rounded-xl glass-panel text-xs font-semibold text-cyan-300 hover:border-cyan-400/50 transition cursor-pointer">
+            Config. Nube
+          </button>
+          <button id="btnExportJSON" type="button" class="px-3 py-2 rounded-xl glass-panel text-xs font-semibold text-slate-200 hover:border-white/25 transition cursor-pointer">
+            Exportar JSON
+          </button>
+          <label class="px-3 py-2 rounded-xl glass-panel text-xs font-semibold text-slate-200 hover:border-white/25 transition cursor-pointer">
+            Importar JSON
+            <input id="inputImportJSON" type="file" accept="application/json" class="hidden" />
+          </label>
+          <button id="btnExportCSV" type="button" class="px-3 py-2 rounded-xl glass-panel text-xs font-semibold text-slate-200 hover:border-white/25 transition cursor-pointer">
+            Exportar CSV
+          </button>
+          <button id="btnPrint" type="button" class="px-3 py-2 rounded-xl glass-panel text-xs font-semibold text-slate-200 hover:border-white/25 transition cursor-pointer">
+            Imprimir
+          </button>
+          <button id="btnResetAllModal" type="button" class="px-3 py-2 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs font-semibold text-rose-300 hover:bg-rose-500/25 transition cursor-pointer">
+            Reiniciar todo
+          </button>
+          <button id="btnLockApp" type="button" class="inline-flex items-center gap-1 px-3 py-2 rounded-xl glass-panel text-xs font-semibold text-slate-200 hover:text-amber-300 hover:border-amber-400/40 transition cursor-pointer">
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            <span>Bloquear</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Pestañas superiores (4 pestañas) -->
+      <nav class="flex flex-wrap items-center gap-2 no-print" aria-label="Secciones de la aplicación">
+        <button type="button" data-tab="weekly" class="main-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+          <span>Ahorro Semanal (52 sem)</span>
+          <span id="badgeWeeklyCount" class="px-2 py-0.5 rounded-full text-xs bg-slate-950/20 text-slate-950 font-bold">0/52</span>
+        </button>
+        <button type="button" data-tab="special" class="main-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold glass-panel text-slate-300 hover:text-white transition cursor-pointer">
+          <span>Ahorro Especial</span>
+          <span id="badgeSpecialCount" class="px-2 py-0.5 rounded-full text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-400/30 font-semibold">0</span>
+        </button>
+        <button type="button" data-tab="running" class="main-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold glass-panel text-slate-300 hover:text-white transition cursor-pointer">
+          <span>Trote Semanal</span>
+          <span id="badgeRunCount" class="px-2 py-0.5 rounded-full text-xs bg-cyan-500/20 text-cyan-300 border border-cyan-400/30 font-semibold">0</span>
+        </button>
+        <button type="button" data-tab="books" class="main-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold glass-panel text-slate-300 hover:text-white transition cursor-pointer">
+          <span>Libros Leídos</span>
+          <span id="badgeBooksCount" class="px-2 py-0.5 rounded-full text-xs bg-purple-500/20 text-purple-300 border border-purple-400/30 font-semibold">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ========================================================== -->
+    <!-- PESTAÑA 1: AHORRO SEMANAL (52 semanas progresivas en Bs)   -->
+    <!-- ========================================================== -->
+    <section id="tabWeeklyView" class="space-y-5">
+
+      <!-- KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">TOTAL AHORRADO REAL</p>
+          <p id="kpiSaved" class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1 tabular-nums">0 Bs</p>
+          <p class="text-xs text-slate-400 mt-1">Meta: 66.430 Bs</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">SALDO RESTANTE</p>
+          <p id="kpiRemaining" class="text-xl sm:text-2xl font-extrabold text-white mt-1 tabular-nums">66.430 Bs</p>
+          <p class="text-xs text-slate-400 mt-1">Por completar</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">SEMANAS COMPLETAS</p>
+          <p id="kpiWeeks" class="text-xl sm:text-2xl font-extrabold text-cyan-300 mt-1 tabular-nums">0/52</p>
+          <p id="kpiPercent" class="text-xs font-semibold text-emerald-400 mt-1">0% del total</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">CON ABONO PARCIAL</p>
+          <p id="kpiPartialCount" class="text-xl sm:text-2xl font-extrabold text-amber-400 mt-1 tabular-nums">0</p>
+          <p class="text-xs text-slate-400 mt-1">En progreso</p>
+        </div>
+      </div>
+
+      <!-- Barra de progreso futurista (solo porcentaje) -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+        <div class="flex items-center justify-end mb-2">
+          <span id="barPercentLabel" class="text-2xl sm:text-3xl font-black tracking-tight text-emerald-400 tabular-nums">0%</span>
+        </div>
+        <div class="w-full h-4 bg-slate-950/90 border border-white/10 rounded-full overflow-hidden p-0.5">
+          <div id="mainProgressBar" class="h-full neon-bar-emerald rounded-full transition-all duration-500 ease-out" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Recordatorios y exportación .ics -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 no-print">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 flex-1">
+            <div>
+              <label for="inputStartDate" class="block text-xs font-semibold text-slate-300 mb-1">Fecha inicio (Semana 1)</label>
+              <input id="inputStartDate" type="date" class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+            </div>
+            <div>
+              <label for="inputReminderDay" class="block text-xs font-semibold text-slate-300 mb-1">Día recordatorio</label>
+              <select id="inputReminderDay" class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                <option value="1">Lunes</option>
+                <option value="2">Martes</option>
+                <option value="3">Miércoles</option>
+                <option value="4">Jueves</option>
+                <option value="5">Viernes</option>
+                <option value="6">Sábado</option>
+                <option value="0">Domingo</option>
+              </select>
+            </div>
+            <div>
+              <label for="inputReminderTime" class="block text-xs font-semibold text-slate-300 mb-1">Hora</label>
+              <input id="inputReminderTime" type="time" value="09:00" class="w-full px-3 py-2 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button id="btnTestNotify" type="button" class="px-3.5 py-2.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs font-semibold text-slate-200 hover:bg-slate-700 transition cursor-pointer">
+              Probar notificación
+            </button>
+            <button id="btnExportICS" type="button" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-xs font-bold text-slate-950 hover:opacity-95 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+              Exportar calendario (.ics)
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Búsqueda, filtros y salto rápido -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
+        <div class="inline-flex flex-wrap glass-panel rounded-xl p-1 self-start gap-0.5">
+          <button type="button" data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 transition cursor-pointer">Todas</button>
+          <button type="button" data-filter="pending" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">Pendiente</button>
+          <button type="button" data-filter="partial" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">Abono parcial</button>
+          <button type="button" data-filter="completed" class="filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">Completada</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative flex-1 sm:flex-none sm:w-60">
+            <input id="weeklySearchInput" type="search" placeholder="Buscar semana, monto o nota..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <button id="btnGoPending" type="button" class="px-3.5 py-2 rounded-xl glass-panel text-xs font-semibold text-emerald-400 hover:border-emerald-500/50 transition cursor-pointer whitespace-nowrap">
+            Ir a semana pendiente
+          </button>
+          <span id="weeklyFilterCount" class="text-xs font-semibold text-slate-400 whitespace-nowrap">52 de 52</span>
+        </div>
+      </div>
+
+      <!-- Lista de las 52 tarjetas semanales con barra individual -->
+      <div id="weeklyList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- PESTAÑA 2: AHORRO ESPECIAL (USD / Bs no rutinario)         -->
+    <!-- ========================================================== -->
+    <section id="tabSpecialView" class="hidden space-y-5">
+
+      <!-- KPIs Especial -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">TOTAL USD</p>
+          <p id="kpiSpecialUsd" class="text-2xl font-extrabold text-indigo-400 mt-1 tabular-nums">0 USD</p>
+          <p class="text-xs text-slate-400 mt-1">Depósitos marcados en dólares</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">TOTAL BS</p>
+          <p id="kpiSpecialBs" class="text-2xl font-extrabold text-emerald-400 mt-1 tabular-nums">0 Bs</p>
+          <p class="text-xs text-slate-400 mt-1">Depósitos marcados en bolivianos</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">DEPÓSITOS</p>
+          <p id="kpiSpecialCount" class="text-2xl font-extrabold text-white mt-1 tabular-nums">0</p>
+          <p id="kpiSpecialSub" class="text-xs text-slate-400 mt-1">0 marcados</p>
+        </div>
+      </div>
+
+      <!-- Formulario de registro rápido -->
+      <div class="glass-panel rounded-2xl p-5 no-print">
+        <div class="mb-4">
+          <h2 class="text-base font-bold text-white">Registrar depósito especial</h2>
+          <p class="text-xs text-slate-400">Depósitos no rutinarios en USD o Bs con marca automática de fecha y hora (DD/MM/YYYY HH:MM:SS).</p>
+        </div>
+
+        <form id="specialDepositForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-3">
+              <label for="specialCurrency" class="block text-xs font-semibold text-slate-300 mb-1">Moneda</label>
+              <select id="specialCurrency" class="w-full px-3 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <option value="USD" selected>USD (Dólares)</option>
+                <option value="Bs">Bs (Bolivianos)</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <label for="specialAmount" class="block text-xs font-semibold text-slate-300 mb-1">Monto</label>
+              <input id="specialAmount" type="number" step="0.01" min="0.01" required placeholder="Ej. 10" class="w-full px-3 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div class="sm:col-span-6">
+              <label for="specialNote" class="block text-xs font-semibold text-slate-300 mb-1">Concepto / Nota (opcional)</label>
+              <input id="specialNote" type="text" placeholder="Ej. Venta extra, vuelto, bono..." class="w-full px-3 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold text-slate-400">Rápidos:</span>
+              <button type="button" data-preset-currency="USD" data-preset-amount="10" class="preset-btn px-2.5 py-1.5 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold hover:bg-indigo-500/25 transition cursor-pointer">+10 USD</button>
+              <button type="button" data-preset-currency="USD" data-preset-amount="20" class="preset-btn px-2.5 py-1.5 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold hover:bg-indigo-500/25 transition cursor-pointer">+20 USD</button>
+              <button type="button" data-preset-currency="USD" data-preset-amount="50" class="preset-btn px-2.5 py-1.5 rounded-lg bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 text-xs font-semibold hover:bg-indigo-500/25 transition cursor-pointer">+50 USD</button>
+              <button type="button" data-preset-currency="Bs" data-preset-amount="100" class="preset-btn px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/25 transition cursor-pointer">+100 Bs</button>
+              <button type="button" data-preset-currency="Bs" data-preset-amount="200" class="preset-btn px-2.5 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/25 transition cursor-pointer">+200 Bs</button>
+            </div>
+
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 text-sm font-bold hover:opacity-95 shadow-lg shadow-emerald-500/20 transition cursor-pointer whitespace-nowrap">
+              Registrar depósito
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filtros y búsqueda -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+        <div class="inline-flex glass-panel rounded-xl p-1 self-start gap-0.5">
+          <button type="button" data-special-filter="ALL" class="special-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 transition cursor-pointer">Todos</button>
+          <button type="button" data-special-filter="USD" class="special-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">USD</button>
+          <button type="button" data-special-filter="Bs" class="special-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">Bs</button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative w-full sm:w-64">
+            <input id="specialSearchInput" type="search" placeholder="Buscar por concepto..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <span id="specialFilterCount" class="text-xs font-semibold text-slate-400 whitespace-nowrap">0 de 0</span>
+        </div>
+      </div>
+
+      <!-- Tabla de depósitos especiales -->
+      <div class="glass-panel rounded-2xl overflow-hidden print-card">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-slate-950/60 border-b border-white/10 text-xs uppercase tracking-wider text-slate-400">
+              <tr>
+                <th class="py-3 px-4 w-14 text-center">Check</th>
+                <th class="py-3 px-3">Monto</th>
+                <th class="py-3 px-3">Moneda</th>
+                <th class="py-3 px-3">Concepto / Nota</th>
+                <th class="py-3 px-3">Fecha y hora</th>
+                <th class="py-3 px-4 text-right no-print">Acción</th>
+              </tr>
+            </thead>
+            <tbody id="specialTableBody" class="divide-y divide-slate-800/80 text-sm"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- PESTAÑA 3: TROTE SEMANAL (Distancia, Tiempo y Saltadas)    -->
+    <!-- ========================================================== -->
+    <section id="tabRunningView" class="hidden space-y-5">
+
+      <!-- KPIs de Trote -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">DISTANCIA TOTAL</p>
+          <p id="kpiRunDistance" class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1 tabular-nums">0.00 km</p>
+          <p class="text-xs text-slate-400 mt-1">Acumulado en trotes</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">TIEMPO TOTAL</p>
+          <p id="kpiRunTime" class="text-xl sm:text-2xl font-extrabold text-cyan-300 mt-1 tabular-nums">0 min</p>
+          <p class="text-xs text-slate-400 mt-1">Tiempo efectivo</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">RITMO PROMEDIO</p>
+          <p id="kpiRunPace" class="text-xl sm:text-2xl font-extrabold text-indigo-400 mt-1 tabular-nums">--</p>
+          <p class="text-xs text-slate-400 mt-1">min/km promedio</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">SEMANAS ACTIVAS / SALTADAS</p>
+          <p id="kpiRunWeeksRatio" class="text-xl sm:text-2xl font-extrabold text-white mt-1 tabular-nums">0 / 0</p>
+          <p class="text-xs text-slate-400 mt-1">Realizadas / Saltadas</p>
+        </div>
+      </div>
+
+      <!-- Formulario de registro de trote -->
+      <div class="glass-panel rounded-2xl p-5 no-print">
+        <div class="mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base font-bold text-white">Registrar semana de trote</h2>
+            <p class="text-xs text-slate-400">Anota distancia y tiempo, o marca la semana si no pudiste salir por trabajo o tiempo.</p>
+          </div>
+          <div class="inline-flex bg-slate-950/80 border border-white/10 rounded-xl p-1 self-start">
+            <button type="button" id="btnRunModeDone" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer">Trote realizado</button>
+            <button type="button" id="btnRunModeSkipped" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer">No pude esta semana</button>
+          </div>
+        </div>
+
+        <form id="runForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-4">
+              <label for="runDate" class="block text-xs font-semibold text-slate-300 mb-1">Fecha / Semana</label>
+              <input id="runDate" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+            </div>
+
+            <div id="runDoneFields" class="sm:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="runDistance" class="block text-xs font-semibold text-slate-300 mb-1">Distancia (km)</label>
+                <input id="runDistance" type="number" step="0.1" min="0.1" placeholder="Ej. 5.2" class="w-full px-3 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+              </div>
+              <div>
+                <label for="runMinutes" class="block text-xs font-semibold text-slate-300 mb-1">Tiempo (minutos)</label>
+                <input id="runMinutes" type="number" step="0.1" min="0.1" placeholder="Ej. 32" class="w-full px-3 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+              </div>
+            </div>
+
+            <div id="runSkippedFields" class="hidden sm:col-span-8">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Motivo rápido</label>
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" data-skip-reason="Falta de tiempo" class="skip-reason-btn px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold hover:bg-amber-500/25 transition cursor-pointer">Falta de tiempo</button>
+                <button type="button" data-skip-reason="Trabajo" class="skip-reason-btn px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold hover:bg-amber-500/25 transition cursor-pointer">Trabajo</button>
+                <button type="button" data-skip-reason="Clima / lluvia" class="skip-reason-btn px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold hover:bg-amber-500/25 transition cursor-pointer">Clima / lluvia</button>
+                <button type="button" data-skip-reason="Descanso físico" class="skip-reason-btn px-2.5 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold hover:bg-amber-500/25 transition cursor-pointer">Descanso físico</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+            <div class="flex-1">
+              <label for="runNote" id="runNoteLabel" class="block text-xs font-semibold text-slate-300 mb-1">Nota (ruta, clima, energía...)</label>
+              <input id="runNote" type="text" placeholder="Ej. Parque urbano, buen ritmo, mañana fresca..." class="w-full px-3 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+              <span id="runLivePacePreview" class="text-xs font-bold text-cyan-300 bg-cyan-500/10 border border-cyan-400/25 px-3 py-2.5 rounded-xl whitespace-nowrap">Ritmo: --</span>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 text-sm font-bold hover:opacity-95 shadow-lg shadow-emerald-500/20 transition cursor-pointer whitespace-nowrap">
+                Registrar semana
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filtros y búsqueda de trote -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
+        <div class="inline-flex glass-panel rounded-xl p-1 self-start gap-0.5">
+          <button type="button" data-run-filter="ALL" class="run-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 transition cursor-pointer">Todos</button>
+          <button type="button" data-run-filter="DONE" class="run-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">Completados</button>
+          <button type="button" data-run-filter="SKIPPED" class="run-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">Saltados</button>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="relative w-full sm:w-64">
+            <input id="runSearchInput" type="search" placeholder="Buscar por nota o motivo..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <span id="runFilterCount" class="text-xs font-semibold text-slate-400 whitespace-nowrap">0 de 0</span>
+        </div>
+      </div>
+
+      <!-- Historial de semanas de trote -->
+      <div id="runsList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ========================================================== -->
+    <!-- PESTAÑA 4: LIBROS LEÍDOS (Inicio, Fin, Contador Anual)     -->
+    <!-- ========================================================== -->
+    <section id="tabBooksView" class="hidden space-y-5">
+
+      <!-- KPIs de Libros -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">LEÍDOS ESTE AÑO</p>
+          <p id="kpiBooksThisYear" class="text-xl sm:text-2xl font-extrabold text-purple-400 mt-1 tabular-nums">0</p>
+          <p id="kpiBooksYearLabel" class="text-xs text-slate-400 mt-1">Terminados en 2026</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">TOTAL HISTÓRICO</p>
+          <p id="kpiBooksTotal" class="text-xl sm:text-2xl font-extrabold text-white mt-1 tabular-nums">0</p>
+          <p class="text-xs text-slate-400 mt-1">Libros registrados</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">EN LECTURA</p>
+          <p id="kpiBooksReading" class="text-xl sm:text-2xl font-extrabold text-cyan-300 mt-1 tabular-nums">0</p>
+          <p class="text-xs text-slate-400 mt-1">Sin fecha de fin</p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 print-card">
+          <p class="text-[11px] font-semibold uppercase tracking-widest text-slate-400">PROMEDIO DÍAS/LIBRO</p>
+          <p id="kpiBooksAvgDays" class="text-xl sm:text-2xl font-extrabold text-emerald-400 mt-1 tabular-nums">--</p>
+          <p class="text-xs text-slate-400 mt-1">Inicio a fin</p>
+        </div>
+      </div>
+
+      <!-- Formulario de registro de libro -->
+      <div class="glass-panel rounded-2xl p-5 no-print">
+        <div class="mb-4">
+          <h2 class="text-base font-bold text-white">Registrar libro</h2>
+          <p class="text-xs text-slate-400">Si dejas vacía la fecha de fin, quedará como <strong>En lectura</strong>. Cuando la llenes, se contará en los leídos de ese año.</p>
+        </div>
+
+        <form id="bookForm" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+            <div class="sm:col-span-6">
+              <label for="bookTitle" class="block text-xs font-semibold text-slate-300 mb-1">Título del libro *</label>
+              <input id="bookTitle" type="text" required placeholder="Ej. Hábitos Atómicos" class="w-full px-3 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-purple-400" />
+            </div>
+            <div class="sm:col-span-6">
+              <label for="bookAuthor" class="block text-xs font-semibold text-slate-300 mb-1">Autor (opcional)</label>
+              <input id="bookAuthor" type="text" placeholder="Ej. James Clear" class="w-full px-3 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-3">
+              <label for="bookStartDate" class="block text-xs font-semibold text-slate-300 mb-1">Fecha de inicio</label>
+              <input id="bookStartDate" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400" />
+            </div>
+            <div class="sm:col-span-3">
+              <label for="bookEndDate" class="block text-xs font-semibold text-slate-300 mb-1">Fecha de fin (opcional)</label>
+              <input id="bookEndDate" type="date" class="w-full px-3 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400" />
+            </div>
+            <div class="sm:col-span-6">
+              <label class="block text-xs font-semibold text-slate-300 mb-1">Calificación (1 a 5 estrellas)</label>
+              <div id="bookRatingSelector" class="flex items-center gap-1.5 bg-slate-950/70 border border-slate-700/80 rounded-xl px-3 py-1.5 h-[42px]">
+                <button type="button" data-star="1" class="book-star-btn text-xl text-amber-400 hover:scale-110 transition cursor-pointer" aria-label="1 estrella">★</button>
+                <button type="button" data-star="2" class="book-star-btn text-xl text-amber-400 hover:scale-110 transition cursor-pointer" aria-label="2 estrellas">★</button>
+                <button type="button" data-star="3" class="book-star-btn text-xl text-amber-400 hover:scale-110 transition cursor-pointer" aria-label="3 estrellas">★</button>
+                <button type="button" data-star="4" class="book-star-btn text-xl text-amber-400 hover:scale-110 transition cursor-pointer" aria-label="4 estrellas">★</button>
+                <button type="button" data-star="5" class="book-star-btn text-xl text-amber-400 hover:scale-110 transition cursor-pointer" aria-label="5 estrellas">★</button>
+                <span id="bookRatingLabel" class="ml-2 text-xs font-semibold text-slate-400">5/5</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-end gap-3">
+            <div class="flex-1">
+              <label for="bookNotes" class="block text-xs font-semibold text-slate-300 mb-1">Notas / aprendizaje clave (opcional)</label>
+              <input id="bookNotes" type="text" placeholder="Ej. Idea principal que aplicaré en mis hábitos o finanzas..." class="w-full px-3 py-2.5 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400" />
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-500 to-cyan-500 text-slate-950 text-sm font-bold hover:opacity-95 shadow-lg shadow-purple-500/20 transition cursor-pointer whitespace-nowrap">
+              Guardar libro
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Filtros, selector de año y búsqueda -->
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 no-print">
+        <div class="inline-flex flex-wrap glass-panel rounded-xl p-1 self-start gap-0.5">
+          <button type="button" data-book-filter="ALL" class="book-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-purple-500 text-slate-950 transition cursor-pointer">Todos</button>
+          <button type="button" data-book-filter="THIS_YEAR" class="book-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">Terminados este año</button>
+          <button type="button" data-book-filter="READING" class="book-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">En lectura</button>
+          <button type="button" data-book-filter="PREV_YEARS" class="book-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer">Años anteriores</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="bookYearFilter" class="px-3 py-2 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-purple-400">
+            <option value="ALL">Todos los años</option>
+          </select>
+          <div class="relative flex-1 sm:flex-none sm:w-56">
+            <input id="bookSearchInput" type="search" placeholder="Buscar título, autor o nota..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-slate-950/70 border border-slate-700/80 text-slate-100 placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-purple-400" />
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z" />
+            </svg>
+          </div>
+          <span id="bookFilterCount" class="text-xs font-semibold text-slate-400 whitespace-nowrap">0 de 0</span>
+        </div>
+      </div>
+
+      <!-- Tarjetas de libros -->
+      <div id="booksList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <footer class="mt-8 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-slate-400 no-print">
+      <p>Respaldo local automático en <code class="font-mono text-cyan-400">ahorro_semanal_v4</code>.</p>
+      <p id="footerSyncInfo" class="text-slate-500">Modo actual: Solo local</p>
+    </footer>
+  </div>
+
+  <!-- Modal: Config. Nube (Firebase Firestore) -->
+  <div id="cloudModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="glass-panel border-cyan-400/30 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl animate-fade-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Config. Nube (Firebase Firestore)</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Pega tu <code class="text-cyan-300">firebaseConfig</code> en formato JSON para sincronizar tus 4 pestañas en tiempo real.</p>
+        </div>
+        <button id="btnCloseCloudModal" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold transition cursor-pointer" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="space-y-3">
+        <div>
+          <label for="cloudDocId" class="block text-xs font-semibold text-slate-300 mb-1">ID del documento (por defecto: principal)</label>
+          <input id="cloudDocId" type="text" value="principal" placeholder="principal" class="w-full px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400" />
+        </div>
+
+        <div>
+          <label for="cloudConfigInput" class="block text-xs font-semibold text-slate-300 mb-1">firebaseConfig (JSON)</label>
+          <textarea id="cloudConfigInput" rows="7" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="w-full px-3 py-2.5 rounded-xl bg-slate-950/80 border border-slate-700 text-cyan-200 font-mono text-xs focus:outline-none focus:ring-2 focus:ring-cyan-400"></textarea>
+        </div>
+
+        <p id="cloudModalStatus" class="text-xs text-slate-400">Estado: Desconectado (usando localStorage).</p>
+
+        <div class="flex flex-wrap gap-2 pt-2">
+          <button id="btnSaveCloudConfig" type="button" class="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 text-xs font-bold hover:opacity-95 transition cursor-pointer">
+            Probar y guardar
+          </button>
+          <button id="btnPushLocalToCloud" type="button" class="py-2.5 px-4 rounded-xl bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-bold hover:bg-indigo-500/30 transition cursor-pointer">
+            Subir local → nube
+          </button>
+          <button id="btnDisconnectCloud" type="button" class="py-2.5 px-4 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold hover:bg-rose-500/25 transition cursor-pointer">
+            Desconectar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Abono Parcial por Semana -->
+  <div id="partialModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="glass-panel border-white/15 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl animate-fade-in max-h-[90vh] flex flex-col">
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <h3 id="partialModalTitle" class="text-lg font-extrabold text-white">Abonar a Semana</h3>
+          <p id="partialModalSubtitle" class="text-xs text-slate-400 mt-0.5">Cuota: 0 Bs</p>
+        </div>
+        <button id="btnClosePartialModal" type="button" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center font-bold transition cursor-pointer" aria-label="Cerrar">×</button>
+      </div>
+
+      <div class="bg-slate-950/70 border border-white/10 rounded-xl p-3.5 mb-4">
+        <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+          <span id="partialModalPaidLabel" class="text-emerald-400">Abonado: 0 Bs</span>
+          <span id="partialModalRemLabel" class="text-slate-300">Resta: 0 Bs</span>
+        </div>
+        <div class="w-full h-2.5 bg-slate-800 rounded-full overflow-hidden">
+          <div id="partialModalBar" class="h-full neon-bar-emerald rounded-full transition-all duration-300" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <form id="partialPaymentForm" class="space-y-3 mb-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="partialAmountInput" class="block text-xs font-semibold text-slate-300 mb-1">Monto a abonar (Bs)</label>
+            <input id="partialAmountInput" type="number" step="0.01" min="0.01" required placeholder="Ej. 200" class="w-full px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+          <div>
+            <label for="partialNoteInput" class="block text-xs font-semibold text-slate-300 mb-1">Nota (opcional)</label>
+            <input id="partialNoteInput" type="text" placeholder="Ej. Excedente" class="w-full px-3 py-2 rounded-xl bg-slate-950/80 border border-slate-700 text-white placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-xs font-semibold text-slate-400 mr-0.5">Rápidos:</span>
+          <button type="button" data-partial-preset="100" class="partial-preset-btn px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold hover:bg-amber-500/25 transition cursor-pointer">+100</button>
+          <button type="button" data-partial-preset="200" class="partial-preset-btn px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold hover:bg-amber-500/25 transition cursor-pointer">+200</button>
+          <button type="button" data-partial-preset="500" class="partial-preset-btn px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold hover:bg-amber-500/25 transition cursor-pointer">+500</button>
+          <button type="button" id="btnPresetRemaining" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold hover:bg-emerald-500/25 transition cursor-pointer">Completar saldo restante</button>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 text-sm font-bold hover:opacity-95 shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+          Agregar abono
+        </button>
+      </form>
+
+      <div class="border-t border-white/10 pt-3 flex-1 overflow-y-auto min-h-[90px]">
+        <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Historial de abonos</h4>
+        <div id="partialHistoryList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmar desmarcar semana con abonos -->
+  <div id="uncheckConfirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="glass-panel border-white/15 rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-fade-in">
+      <h3 class="text-base font-bold text-white mb-2">¿Desmarcar semana?</h3>
+      <p id="uncheckConfirmDesc" class="text-sm text-slate-400 mb-5">Se eliminarán los abonos registrados en esta semana.</p>
+      <div class="flex gap-2">
+        <button id="btnCancelUncheck" type="button" class="flex-1 px-4 py-2 rounded-xl bg-slate-800 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition cursor-pointer">Cancelar</button>
+        <button id="btnConfirmUncheck" type="button" class="flex-1 px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-500 transition cursor-pointer">Sí, desmarcar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmar eliminar depósito especial -->
+  <div id="deleteSpecialModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="glass-panel border-white/15 rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-fade-in">
+      <h3 class="text-base font-bold text-white mb-2">¿Eliminar depósito especial?</h3>
+      <p id="deleteSpecialDesc" class="text-sm text-slate-400 mb-5">Esta acción eliminará el registro permanentemente.</p>
+      <div class="flex gap-2">
+        <button id="btnCancelDeleteSpecial" type="button" class="flex-1 px-4 py-2 rounded-xl bg-slate-800 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition cursor-pointer">Cancelar</button>
+        <button id="btnConfirmDeleteSpecial" type="button" class="flex-1 px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-500 transition cursor-pointer">Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmar eliminar registro de trote -->
+  <div id="deleteRunModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="glass-panel border-white/15 rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-fade-in">
+      <h3 class="text-base font-bold text-white mb-2">¿Eliminar registro de trote?</h3>
+      <p id="deleteRunDesc" class="text-sm text-slate-400 mb-5">Esta acción eliminará el registro permanentemente.</p>
+      <div class="flex gap-2">
+        <button id="btnCancelDeleteRun" type="button" class="flex-1 px-4 py-2 rounded-xl bg-slate-800 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition cursor-pointer">Cancelar</button>
+        <button id="btnConfirmDeleteRun" type="button" class="flex-1 px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-500 transition cursor-pointer">Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmar eliminar libro -->
+  <div id="deleteBookModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="glass-panel border-white/15 rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-fade-in">
+      <h3 class="text-base font-bold text-white mb-2">¿Eliminar libro?</h3>
+      <p id="deleteBookDesc" class="text-sm text-slate-400 mb-5">Esta acción eliminará el libro permanentemente.</p>
+      <div class="flex gap-2">
+        <button id="btnCancelDeleteBook" type="button" class="flex-1 px-4 py-2 rounded-xl bg-slate-800 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition cursor-pointer">Cancelar</button>
+        <button id="btnConfirmDeleteBook" type="button" class="flex-1 px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-500 transition cursor-pointer">Sí, eliminar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmar reiniciar todo -->
+  <div id="resetModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 no-print">
+    <div class="glass-panel border-white/15 rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-fade-in">
+      <h3 class="text-base font-bold text-white mb-2">¿Reiniciar todos los datos?</h3>
+      <p class="text-sm text-slate-400 mb-5">Se borrarán las 52 semanas marcadas, abonos parciales, Ahorro Especial, Trote Semanal y Libros Leídos.</p>
+      <div class="flex gap-2">
+        <button id="btnCancelReset" type="button" class="flex-1 px-4 py-2 rounded-xl bg-slate-800 text-sm font-semibold text-slate-200 hover:bg-slate-700 transition cursor-pointer">Cancelar</button>
+        <button id="btnConfirmReset" type="button" class="flex-1 px-4 py-2 rounded-xl bg-rose-600 text-white text-sm font-semibold hover:bg-rose-500 transition cursor-pointer">Sí, reiniciar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-900/95 border border-emerald-500/40 text-emerald-300 text-sm font-medium px-4 py-3 rounded-xl shadow-2xl animate-fade-in no-print"></div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      'use strict';
+
+      var STORAGE_KEY = 'ahorro_semanal_v4';
+      var CLOUD_CFG_KEY = 'ahorro_semanal_firebase_cfg_v1';
+      var SESSION_UNLOCK_KEY = 'ahorro_unlocked_v4';
+      var ACCESS_PIN = '1010';
+      var TOTAL_GOAL = 66430;
+      var CURRENT_YEAR = new Date().getFullYear();
+
+      var currentTab = 'weekly';
+      var weeklyFilter = 'all';
+      var weeklySearch = '';
+      var specialFilter = 'ALL';
+      var specialSearch = '';
+      var runMode = 'DONE';
+      var runFilter = 'ALL';
+      var runSearch = '';
+      var bookFilter = 'ALL';
+      var bookYearFilter = 'ALL';
+      var bookSearch = '';
+      var bookFormRating = 5;
+
+      var activePartialWeekIdx = null;
+      var pendingUncheckWeekIdx = null;
+      var pendingDeleteSpecialId = null;
+      var pendingDeleteRunId = null;
+      var pendingDeleteBookId = null;
+      var toastTimer = null;
+
+      /* Estado Firebase (importación dinámica ESM) */
+      var firestoreMod = null;
+      var firestoreDb = null;
+      var firestoreUnsubscribe = null;
+      var isCloudConnected = false;
+      var isApplyingRemote = false;
+
+      /* ---------------- Utilidades ---------------- */
+      function pad(n) {
+        return n < 10 ? '0' + n : String(n);
+      }
+
+      function toDateInputValue(d) {
+        return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+      }
+
+      function getDefaultStartDate() {
+        return toDateInputValue(new Date());
+      }
+
+      function formatShortDate(isoDate) {
+        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return '';
+        var p = isoDate.split('-');
+        return p[2] + '/' + p[1] + '/' + p[0];
+      }
+
+      function formatDateTime(isoStr) {
+        if (!isoStr) return '—';
+        var d = new Date(isoStr);
+        if (isNaN(d.getTime())) return '—';
+        return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() +
+          ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes()) + ':' + pad(d.getSeconds());
+      }
+
+      function formatNumber(n) {
+        var val = Math.round(Number(n || 0) * 100) / 100;
+        var hasDecimals = Math.abs(val - Math.round(val)) > 0.001;
+        return val.toLocaleString('es-BO', {
+          minimumFractionDigits: hasDecimals ? 2 : 0,
+          maximumFractionDigits: 2
+        });
+      }
+
+      function formatAmount(n, currency) {
+        return formatNumber(n) + ' ' + (currency || 'Bs');
+      }
+
+      function escapeHtml(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function daysBetween(startIso, endIso) {
+        if (!startIso || !endIso) return null;
+        var s = startIso.split('-').map(Number);
+        var e = endIso.split('-').map(Number);
+        if (s.length !== 3 || e.length !== 3) return null;
+        var d1 = new Date(s[0], s[1] - 1, s[2]);
+        var d2 = new Date(e[0], e[1] - 1, e[2]);
+        var diff = Math.round((d2.getTime() - d1.getTime()) / 86400000);
+        return diff >= 0 ? diff + 1 : 0;
+      }
+
+      function showToast(message) {
+        var el = document.getElementById('toast');
+        if (!el) return;
+        el.textContent = message;
+        el.classList.remove('hidden');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          el.classList.add('hidden');
+        }, 2800);
+      }
+
+      /* ---------------- Lógica 52 Semanas ---------------- */
+      function getWeekPaid(w) {
+        if (w && Array.isArray(w.payments) && w.payments.length > 0) {
+          var sum = 0;
+          for (var i = 0; i < w.payments.length; i++) {
+            sum += Number(w.payments[i].amount || 0);
+          }
+          return Math.round(sum * 100) / 100;
+        }
+        return w && w.checked ? Number(w.amount || 0) : 0;
+      }
+
+      function getWeekStatus(w) {
+        var paid = getWeekPaid(w);
+        if (paid >= w.amount) return 'completed';
+        if (paid > 0) return 'partial';
+        return 'pending';
+      }
+
+      function syncWeekFlags(w) {
+        var paid = getWeekPaid(w);
+        if (paid >= w.amount) {
+          w.checked = true;
+          if (!w.checkedAt) {
+            w.checkedAt = (w.payments && w.payments.length > 0)
+              ? w.payments[w.payments.length - 1].date
+              : new Date().toISOString();
+          }
+        } else {
+          w.checked = false;
+          w.checkedAt = null;
+        }
+      }
+
+      function buildProgressiveWeeks(startDateStr, existing) {
+        var safeDate = /^\d{4}-\d{2}-\d{2}$/.test(startDateStr || '') ? startDateStr : getDefaultStartDate();
+        var parts = safeDate.split('-').map(Number);
+        var base = new Date(parts[0], parts[1] - 1, parts[2]);
+        var cumulative = 0;
+        var list = [];
+
+        for (var s = 1; s <= 52; s++) {
+          var startDay = (s - 1) * 7 + 1;
+          var endDay = s * 7;
+          var amount = 49 * s - 21; // S1=28, S2=77, S3=126 ... S52=2527 (Total = 66,430 Bs)
+          cumulative += amount;
+
+          var sched = new Date(base.getTime());
+          sched.setDate(base.getDate() + (s - 1) * 7);
+
+          var prev = existing && existing[s - 1] ? existing[s - 1] : null;
+          var payments = [];
+          if (prev && Array.isArray(prev.payments)) {
+            payments = prev.payments.map(function (p) {
+              return {
+                id: p.id || ('pm-' + Date.now() + '-' + Math.floor(Math.random() * 10000)),
+                amount: Number(p.amount || 0),
+                date: p.date || new Date().toISOString(),
+                note: p.note ? String(p.note) : ''
+              };
+            }).filter(function (p) { return p.amount > 0; });
+          } else if (prev && prev.checked) {
+            payments = [{
+              id: 'pm-init-' + s,
+              amount: amount,
+              date: prev.checkedAt || new Date().toISOString(),
+              note: 'Pago completo'
+            }];
+          }
+
+          var weekObj = {
+            number: s,
+            dayRange: 'Días ' + startDay + '–' + endDay,
+            amount: amount,
+            cumulativeExpected: cumulative,
+            scheduledDate: toDateInputValue(sched),
+            checked: prev ? Boolean(prev.checked) : false,
+            checkedAt: prev && prev.checkedAt ? prev.checkedAt : null,
+            note: prev && prev.note ? String(prev.note) : '',
+            payments: payments
+          };
+          syncWeekFlags(weekObj);
+          list.push(weekObj);
+        }
+        return list;
+      }
+
+      /* ---------------- Estado y localStorage ---------------- */
+      function createInitialState() {
+        var startDate = getDefaultStartDate();
+        return {
+          startDate: startDate,
+          reminderDay: new Date().getDay(),
+          reminderTime: '09:00',
+          weeks: buildProgressiveWeeks(startDate, []),
+          specialDeposits: [],
+          runs: [],
+          books: [],
+          updatedAt: new Date().toISOString()
+        };
+      }
+
+      function normalizeState(parsed) {
+        if (!parsed || !Array.isArray(parsed.weeks) || parsed.weeks.length !== 52) {
+          return createInitialState();
+        }
+        return {
+          startDate: parsed.startDate || getDefaultStartDate(),
+          reminderDay: typeof parsed.reminderDay === 'number' ? parsed.reminderDay : 0,
+          reminderTime: parsed.reminderTime || '09:00',
+          weeks: buildProgressiveWeeks(parsed.startDate, parsed.weeks),
+          specialDeposits: Array.isArray(parsed.specialDeposits) ? parsed.specialDeposits : [],
+          runs: Array.isArray(parsed.runs) ? parsed.runs : [],
+          books: Array.isArray(parsed.books) ? parsed.books : [],
+          updatedAt: parsed.updatedAt || new Date().toISOString()
+        };
+      }
+
+      function loadState() {
+        try {
+          var raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createInitialState();
+          return normalizeState(JSON.parse(raw));
+        } catch (err) {
+          return createInitialState();
+        }
+      }
+
+      var state = loadState();
+
+      function saveLocalOnly() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (err) {
+          showToast('Aviso: no se pudo guardar en localStorage.');
+        }
+      }
+
+      function getSavedCloudSettings() {
+        try {
+          var raw = localStorage.getItem(CLOUD_CFG_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function updateCloudBadge() {
+        var dot = document.getElementById('cloudStatusDot');
+        var text = document.getElementById('cloudStatusText');
+        var footer = document.getElementById('footerSyncInfo');
+        var modalStatus = document.getElementById('cloudModalStatus');
+        if (isCloudConnected) {
+          dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
+          text.textContent = 'Nube: Firestore';
+          footer.textContent = 'Modo actual: Sincronizado con Firebase Firestore';
+          if (modalStatus) modalStatus.textContent = 'Estado: Conectado a Firestore en tiempo real.';
+        } else {
+          dot.className = 'w-2 h-2 rounded-full bg-slate-400';
+          text.textContent = 'Nube: Local';
+          footer.textContent = 'Modo actual: Solo local';
+          if (modalStatus) modalStatus.textContent = 'Estado: Desconectado (usando localStorage).';
+        }
+      }
+
+      function pushStateToCloud(silent) {
+        if (!isCloudConnected || !firestoreDb || !firestoreMod || isApplyingRemote) return;
+        var cfg = getSavedCloudSettings();
+        var docId = (cfg && cfg.docId) ? cfg.docId : 'principal';
+        try {
+          var docRef = firestoreMod.doc(firestoreDb, 'ahorro_semanal', docId);
+          firestoreMod.setDoc(docRef, state).then(function () {
+            if (!silent) showToast('Datos sincronizados en la nube.');
+          }).catch(function () {
+            if (!silent) showToast('Sin conexión con Firestore; guardado en local.');
+          });
+        } catch (err) {
+          if (!silent) showToast('Error al subir a Firestore; guardado en local.');
+        }
+      }
+
+      function saveState() {
+        state.updatedAt = new Date().toISOString();
+        saveLocalOnly();
+        pushStateToCloud(true);
+      }
+
+      function disconnectCloud(clearSaved) {
+        if (firestoreUnsubscribe) {
+          try { firestoreUnsubscribe(); } catch (err) {}
+          firestoreUnsubscribe = null;
+        }
+        firestoreDb = null;
+        isCloudConnected = false;
+        if (clearSaved) {
+          try { localStorage.removeItem(CLOUD_CFG_KEY); } catch (err) {}
+        }
+        updateCloudBadge();
+      }
+
+      function connectCloud(firebaseConfig, docId, isAuto) {
+        if (!firebaseConfig || !firebaseConfig.projectId || !firebaseConfig.apiKey) {
+          if (!isAuto) showToast('Configuración incompleta: se requiere apiKey y projectId.');
+          return;
+        }
+        disconnectCloud(false);
+
+        Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+        ]).then(function (modules) {
+          var appMod = modules[0];
+          var fsMod = modules[1];
+          firestoreMod = fsMod;
+
+          var appName = 'ahorro_app_' + firebaseConfig.projectId;
+          var existing = appMod.getApps().find(function (a) { return a.name === appName; });
+          var appInstance = existing ? existing : appMod.initializeApp(firebaseConfig, appName);
+          firestoreDb = fsMod.getFirestore(appInstance);
+
+          var safeDocId = (docId || 'principal').trim() || 'principal';
+          var docRef = fsMod.doc(firestoreDb, 'ahorro_semanal', safeDocId);
+
+          firestoreUnsubscribe = fsMod.onSnapshot(docRef, function (snap) {
+            isCloudConnected = true;
+            updateCloudBadge();
+            if (snap.exists()) {
+              var remote = snap.data();
+              if (remote && Array.isArray(remote.weeks) && remote.weeks.length === 52) {
+                isApplyingRemote = true;
+                state = normalizeState(remote);
+                saveLocalOnly();
+                renderAll();
+                isApplyingRemote = false;
+              }
+            } else if (!isAuto) {
+              pushStateToCloud(false);
+            }
+          }, function () {
+            isCloudConnected = false;
+            updateCloudBadge();
+            if (!isAuto) showToast('No se pudo conectar a Firestore (revisa reglas o red).');
+          });
+
+          try {
+            localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify({
+              config: firebaseConfig,
+              docId: safeDocId
+            }));
+          } catch (err) {}
+
+          isCloudConnected = true;
+          updateCloudBadge();
+          if (!isAuto) showToast('Conectado a Firebase Firestore.');
+        }).catch(function () {
+          isCloudConnected = false;
+          updateCloudBadge();
+          if (!isAuto) showToast('No se pudo cargar Firebase (modo local activo).');
+        });
+      }
+
+      /* ---------------- Renderizado de Pestañas ---------------- */
+      function renderTabs() {
+        document.getElementById('tabWeeklyView').classList.toggle('hidden', currentTab !== 'weekly');
+        document.getElementById('tabSpecialView').classList.toggle('hidden', currentTab !== 'special');
+        document.getElementById('tabRunningView').classList.toggle('hidden', currentTab !== 'running');
+        document.getElementById('tabBooksView').classList.toggle('hidden', currentTab !== 'books');
+
+        document.querySelectorAll('.main-tab-btn').forEach(function (btn) {
+          var active = btn.getAttribute('data-tab') === currentTab;
+          btn.className = active
+            ? 'main-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold bg-gradient-to-r from-emerald-500 to-cyan-500 text-slate-950 shadow-lg shadow-emerald-500/20 transition cursor-pointer'
+            : 'main-tab-btn inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold glass-panel text-slate-300 hover:text-white transition cursor-pointer';
+        });
+      }
+
+      /* ---------------- Render Tab 1: Ahorro Semanal ---------------- */
+      function renderWeeklyKPIs() {
+        var completed = 0;
+        var partialCount = 0;
+        var savedWeeks = 0;
+
+        for (var i = 0; i < state.weeks.length; i++) {
+          var w = state.weeks[i];
+          savedWeeks += getWeekPaid(w);
+          var st = getWeekStatus(w);
+          if (st === 'completed') completed++;
+          else if (st === 'partial') partialCount++;
+        }
+
+        var totalSaved = Math.round(savedWeeks * 100) / 100;
+        var remaining = Math.max(0, TOTAL_GOAL - totalSaved);
+        var pct = Math.min(100, (totalSaved / TOTAL_GOAL) * 100);
+        var pctText = pct.toFixed(1).replace(/\.0$/, '') + '%';
+
+        document.getElementById('kpiSaved').textContent = formatAmount(totalSaved, 'Bs');
+        document.getElementById('kpiRemaining').textContent = formatAmount(remaining, 'Bs');
+        document.getElementById('kpiWeeks').textContent = completed + '/52';
+        document.getElementById('badgeWeeklyCount').textContent = completed + '/52';
+        document.getElementById('kpiPercent').textContent = pctText + ' del total';
+        document.getElementById('kpiPartialCount').textContent = String(partialCount);
+        document.getElementById('barPercentLabel').textContent = pctText;
+        document.getElementById('mainProgressBar').style.width = pct + '%';
+
+        document.getElementById('inputStartDate').value = state.startDate;
+        document.getElementById('inputReminderDay').value = String(state.reminderDay);
+        document.getElementById('inputReminderTime').value = state.reminderTime;
+      }
+
+      function renderWeeklyList() {
+        var container = document.getElementById('weeklyList');
+        if (!container) return;
+
+        var q = weeklySearch.trim().toLowerCase();
+        var visible = [];
+
+        for (var i = 0; i < state.weeks.length; i++) {
+          var w = state.weeks[i];
+          var status = getWeekStatus(w);
+          if (weeklyFilter === 'pending' && status !== 'pending') continue;
+          if (weeklyFilter === 'partial' && status !== 'partial') continue;
+          if (weeklyFilter === 'completed' && status !== 'completed') continue;
+          if (q) {
+            var code = 's' + pad(w.number);
+            var hay = (code + ' semana ' + w.number + ' ' + w.dayRange + ' ' + w.amount + ' ' + (w.note || '')).toLowerCase();
+            if (hay.indexOf(q) === -1) continue;
+          }
+          visible.push({ data: w, index: i, status: status });
+        }
+
+        document.getElementById('weeklyFilterCount').textContent = visible.length + ' de 52';
+
+        if (visible.length === 0) {
+          container.innerHTML = '<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-sm text-slate-400">No se encontraron semanas para este filtro.</div>';
+          return;
+        }
+
+        var htmlParts = visible.map(function (item) {
+          var w = item.data;
+          var idx = item.index;
+          var status = item.status;
+          var paid = getWeekPaid(w);
+          var rest = Math.max(0, w.amount - paid);
+          var pct = Math.min(100, (paid / w.amount) * 100);
+          var pctLabel = pct.toFixed(0) + '%';
+          var code = 'S' + pad(w.number);
+
+          var cardBorder = 'border-white/10';
+          var badgeHtml = '<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800 text-slate-400">Pendiente</span>';
+          var barClass = 'bg-slate-600/40';
+          var checkBtnStyle = 'bg-slate-800/90 hover:bg-emerald-500/15 text-slate-200 border-slate-700';
+          var checkBtnLabel = 'Check';
+
+          if (status === 'completed') {
+            cardBorder = 'border-emerald-500/50 bg-emerald-950/25';
+            badgeHtml = '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Completada</span>';
+            barClass = 'neon-bar-emerald';
+            checkBtnStyle = 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 border-emerald-500';
+            checkBtnLabel = '✓ Hecho';
+          } else if (status === 'partial') {
+            cardBorder = 'border-amber-500/50 bg-amber-950/20';
+            badgeHtml = '<span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">Abono parcial · ' + pctLabel + '</span>';
+            barClass = 'neon-bar-amber';
+          }
+
+          var stampText = '';
+          if (status === 'completed' && w.checkedAt) {
+            stampText = '<p class="text-[11px] font-semibold text-emerald-400 mt-1.5">✓ ' + escapeHtml(formatDateTime(w.checkedAt)) + '</p>';
+          } else if (status === 'partial' && w.payments.length > 0) {
+            stampText = '<p class="text-[11px] font-medium text-amber-300 mt-1.5">Último abono: ' + escapeHtml(formatDateTime(w.payments[w.payments.length - 1].date)) + '</p>';
+          }
+
+          var abonarLabel = w.payments.length > 0 ? '+ Abonar (' + w.payments.length + ')' : '+ Abonar';
+
+          return (
+            '<article id="week-card-' + w.number + '" class="glass-panel rounded-2xl p-4 border transition print-card flex flex-col justify-between ' + cardBorder + '">' +
+              '<div>' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="min-w-0">' +
+                    '<div class="flex flex-wrap items-center gap-1.5">' +
+                      '<span class="px-2 py-0.5 rounded-md text-xs font-black bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">' + code + '</span>' +
+                      badgeHtml +
+                    '</div>' +
+                    '<p class="text-[11px] text-slate-400 mt-1.5">' + escapeHtml(w.dayRange) + ' · ' + escapeHtml(formatShortDate(w.scheduledDate)) + '</p>' +
+                    '<p class="text-[11px] text-slate-500">Acum. esperado: ' + escapeHtml(formatAmount(w.cumulativeExpected, 'Bs')) + '</p>' +
+                  '</div>' +
+                  '<p class="text-lg font-extrabold text-white whitespace-nowrap tabular-nums">' + escapeHtml(formatAmount(w.amount, 'Bs')) + '</p>' +
+                '</div>' +
+
+                '<div class="mt-3">' +
+                  '<div class="flex items-center justify-between text-[11px] font-semibold mb-1 tabular-nums">' +
+                    '<span class="text-slate-300">Abonado: <strong class="text-emerald-400">' + escapeHtml(formatAmount(paid, 'Bs')) + '</strong></span>' +
+                    '<span class="text-slate-400">Resta: <strong class="text-white">' + escapeHtml(formatAmount(rest, 'Bs')) + '</strong></span>' +
+                  '</div>' +
+                  '<div class="w-full h-2.5 bg-slate-950/90 border border-white/10 rounded-full overflow-hidden">' +
+                    '<div class="h-full rounded-full transition-all duration-300 ' + barClass + '" style="width: ' + pct.toFixed(1) + '%;"></div>' +
+                  '</div>' +
+                '</div>' +
+
+                stampText +
+
+                '<div class="mt-2.5">' +
+                  '<input type="text" data-note-idx="' + idx + '" value="' + escapeHtml(w.note) + '" placeholder="Nota opcional..." class="w-full px-2.5 py-1.5 rounded-lg bg-slate-950/75 border border-slate-700/70 text-slate-100 placeholder-slate-500 text-xs focus:outline-none focus:ring-2 focus:ring-cyan-400" />' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="flex items-center gap-2 mt-3 pt-3 border-t border-white/10 no-print">' +
+                '<button type="button" data-check-idx="' + idx + '" class="flex-1 py-2 px-3 rounded-xl border text-xs font-bold transition cursor-pointer ' + checkBtnStyle + '">' + checkBtnLabel + '</button>' +
+                '<button type="button" data-open-partial-idx="' + idx + '" class="py-2 px-3 rounded-xl bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-bold hover:bg-amber-500/25 transition cursor-pointer whitespace-nowrap">' + abonarLabel + '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        });
+
+        container.innerHTML = htmlParts.join('');
+      }
+
+      /* ---------------- Modal Abonos Parciales ---------------- */
+      function openPartialModal(idx) {
+        activePartialWeekIdx = idx;
+        renderPartialModal();
+        document.getElementById('partialModal').classList.remove('hidden');
+        setTimeout(function () {
+          document.getElementById('partialAmountInput').focus();
+        }, 60);
+      }
+
+      function closePartialModal() {
+        activePartialWeekIdx = null;
+        document.getElementById('partialModal').classList.add('hidden');
+        document.getElementById('partialAmountInput').value = '';
+        document.getElementById('partialNoteInput').value = '';
+      }
+
+      function renderPartialModal() {
+        if (activePartialWeekIdx === null) return;
+        var w = state.weeks[activePartialWeekIdx];
+        if (!w) return;
+        var paid = getWeekPaid(w);
+        var rest = Math.max(0, w.amount - paid);
+        var pct = Math.min(100, (paid / w.amount) * 100);
+
+        document.getElementById('partialModalTitle').textContent = 'Abonar a Semana ' + w.number;
+        document.getElementById('partialModalSubtitle').textContent = 'Cuota: ' + formatAmount(w.amount, 'Bs') + ' · ' + w.dayRange;
+        document.getElementById('partialModalPaidLabel').textContent = 'Abonado: ' + formatAmount(paid, 'Bs');
+        document.getElementById('partialModalRemLabel').textContent = 'Resta: ' + formatAmount(rest, 'Bs');
+        document.getElementById('partialModalBar').style.width = pct.toFixed(1) + '%';
+
+        var historyEl = document.getElementById('partialHistoryList');
+        if (!w.payments || w.payments.length === 0) {
+          historyEl.innerHTML = '<p class="text-xs text-slate-500 text-center py-4">Aún no hay abonos registrados en esta semana.</p>';
+          return;
+        }
+
+        historyEl.innerHTML = w.payments.map(function (p) {
+          return (
+            '<div class="flex items-center justify-between gap-2 bg-slate-950/70 border border-white/10 rounded-xl px-3 py-2">' +
+              '<div class="min-w-0">' +
+                '<p class="text-sm font-bold text-emerald-400 tabular-nums">' + escapeHtml(formatAmount(p.amount, 'Bs')) + '</p>' +
+                '<p class="text-[11px] text-slate-400">' + escapeHtml(formatDateTime(p.date)) + (p.note ? ' · ' + escapeHtml(p.note) : '') + '</p>' +
+              '</div>' +
+              '<button type="button" data-delete-payment-id="' + escapeHtml(p.id) + '" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-semibold hover:bg-rose-500/25 transition cursor-pointer">Quitar</button>' +
+            '</div>'
+          );
+        }).join('');
+      }
+
+      /* ---------------- Render Tab 2: Ahorro Especial ---------------- */
+      function renderSpecialDeposits() {
+        var list = Array.isArray(state.specialDeposits) ? state.specialDeposits : [];
+        var totalUsd = 0;
+        var totalBs = 0;
+        var checkedCount = 0;
+
+        for (var i = 0; i < list.length; i++) {
+          var d = list[i];
+          if (d.checked) {
+            checkedCount++;
+            if (d.currency === 'USD') totalUsd += Number(d.amount || 0);
+            else totalBs += Number(d.amount || 0);
+          }
+        }
+
+        document.getElementById('kpiSpecialUsd').textContent = formatAmount(totalUsd, 'USD');
+        document.getElementById('kpiSpecialBs').textContent = formatAmount(totalBs, 'Bs');
+        document.getElementById('kpiSpecialCount').textContent = String(list.length);
+        document.getElementById('kpiSpecialSub').textContent = checkedCount + ' marcados';
+        document.getElementById('badgeSpecialCount').textContent = String(list.length);
+
+        var q = specialSearch.trim().toLowerCase();
+        var visible = list.filter(function (item) {
+          if (specialFilter !== 'ALL' && item.currency !== specialFilter) return false;
+          if (q) {
+            var hay = ((item.note || '') + ' ' + item.currency + ' ' + item.amount).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('specialFilterCount').textContent = visible.length + ' de ' + list.length;
+
+        var tbody = document.getElementById('specialTableBody');
+        if (visible.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="py-10 px-4 text-center text-sm text-slate-400">No hay depósitos especiales registrados para este filtro.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = visible.map(function (item) {
+          var rowClass = item.checked ? 'bg-emerald-950/20' : 'hover:bg-slate-800/40';
+          var badgeClass = item.currency === 'USD'
+            ? 'bg-indigo-500/20 text-indigo-300 border border-indigo-400/30'
+            : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/30';
+
+          return (
+            '<tr class="' + rowClass + ' transition">' +
+              '<td class="py-3 px-4 text-center">' +
+                '<input type="checkbox" data-special-check-id="' + escapeHtml(item.id) + '" ' + (item.checked ? 'checked' : '') + ' class="w-4 h-4 rounded accent-emerald-500 cursor-pointer" />' +
+              '</td>' +
+              '<td class="py-3 px-3 font-bold text-white tabular-nums">' + escapeHtml(formatNumber(item.amount)) + '</td>' +
+              '<td class="py-3 px-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ' + badgeClass + '">' + escapeHtml(item.currency) + '</span></td>' +
+              '<td class="py-3 px-3 text-slate-300">' + escapeHtml(item.note || 'Sin concepto') + '</td>' +
+              '<td class="py-3 px-3 text-xs font-medium ' + (item.checked ? 'text-emerald-400' : 'text-slate-400') + ' whitespace-nowrap">' + escapeHtml(formatDateTime(item.checkedAt)) + '</td>' +
+              '<td class="py-3 px-4 text-right no-print">' +
+                '<button type="button" data-special-delete-id="' + escapeHtml(item.id) + '" class="px-2.5 py-1 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-semibold hover:bg-rose-500/25 transition cursor-pointer">Eliminar</button>' +
+              '</td>' +
+            '</tr>'
+          );
+        }).join('');
+      }
+
+      /* ---------------- Render Tab 3: Trote Semanal ---------------- */
+      function formatDurationMinutes(totalMin) {
+        var mins = Math.round(Number(totalMin || 0));
+        if (mins < 60) return mins + ' min';
+        var h = Math.floor(mins / 60);
+        var m = mins % 60;
+        return m > 0 ? (h + ' h ' + m + ' min') : (h + ' h');
+      }
+
+      function formatPace(minutes, km) {
+        var m = Number(minutes || 0);
+        var d = Number(km || 0);
+        if (m <= 0 || d <= 0) return '--';
+        var paceDec = m / d;
+        var pMin = Math.floor(paceDec);
+        var pSec = Math.round((paceDec - pMin) * 60);
+        if (pSec === 60) {
+          pMin += 1;
+          pSec = 0;
+        }
+        return pMin + ':' + pad(pSec) + ' min/km';
+      }
+
+      function renderRuns() {
+        var runs = Array.isArray(state.runs) ? state.runs : [];
+        var totalKm = 0;
+        var totalMin = 0;
+        var doneCount = 0;
+        var skippedCount = 0;
+
+        for (var i = 0; i < runs.length; i++) {
+          var r = runs[i];
+          if (r.skipped) {
+            skippedCount++;
+          } else {
+            doneCount++;
+            totalKm += Number(r.distanceKm || 0);
+            totalMin += Number(r.durationMin || 0);
+          }
+        }
+
+        document.getElementById('kpiRunDistance').textContent = (Math.round(totalKm * 100) / 100).toFixed(2) + ' km';
+        document.getElementById('kpiRunTime').textContent = formatDurationMinutes(totalMin);
+        document.getElementById('kpiRunPace').textContent = formatPace(totalMin, totalKm);
+        document.getElementById('kpiRunWeeksRatio').textContent = doneCount + ' / ' + skippedCount;
+        document.getElementById('badgeRunCount').textContent = String(doneCount);
+
+        var q = runSearch.trim().toLowerCase();
+        var visible = runs.filter(function (item) {
+          if (runFilter === 'DONE' && item.skipped) return false;
+          if (runFilter === 'SKIPPED' && !item.skipped) return false;
+          if (q) {
+            var hay = ((item.note || '') + ' ' + (item.date || '') + ' ' + (item.skipped ? 'no pude saltado' : 'completado trote')).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('runFilterCount').textContent = visible.length + ' de ' + runs.length;
+
+        var listEl = document.getElementById('runsList');
+        if (!listEl) return;
+
+        if (visible.length === 0) {
+          listEl.innerHTML = '<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-sm text-slate-400">No hay registros de trote para este filtro.</div>';
+          return;
+        }
+
+        listEl.innerHTML = visible.map(function (r) {
+          if (r.skipped) {
+            return (
+              '<article class="glass-panel rounded-2xl p-4 border border-amber-500/40 bg-amber-950/15 print-card flex flex-col justify-between">' +
+                '<div>' +
+                  '<div class="flex items-start justify-between gap-2">' +
+                    '<div>' +
+                      '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/20 text-amber-300 border border-amber-400/30">No pude esta semana</span>' +
+                      '<p class="text-xs text-slate-400 mt-1.5">' + escapeHtml(formatShortDate(r.date)) + '</p>' +
+                    '</div>' +
+                    '<button type="button" data-delete-run-id="' + escapeHtml(r.id) + '" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-semibold hover:bg-rose-500/25 transition cursor-pointer no-print">Eliminar</button>' +
+                  '</div>' +
+                  '<p class="text-sm font-semibold text-amber-100 mt-3">' + escapeHtml(r.note || 'Sin motivo especificado') + '</p>' +
+                '</div>' +
+                '<p class="text-[11px] text-slate-400 mt-3 pt-2 border-t border-white/10">Registrado: ' + escapeHtml(formatDateTime(r.createdAt)) + '</p>' +
+              '</article>'
+            );
+          }
+
+          var pace = formatPace(r.durationMin, r.distanceKm);
+          return (
+            '<article class="glass-panel rounded-2xl p-4 border border-emerald-500/40 bg-emerald-950/20 print-card flex flex-col justify-between">' +
+              '<div>' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div>' +
+                    '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Trote realizado</span>' +
+                    '<p class="text-xs text-slate-400 mt-1.5">' + escapeHtml(formatShortDate(r.date)) + '</p>' +
+                  '</div>' +
+                  '<button type="button" data-delete-run-id="' + escapeHtml(r.id) + '" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-semibold hover:bg-rose-500/25 transition cursor-pointer no-print">Eliminar</button>' +
+                '</div>' +
+                '<div class="grid grid-cols-3 gap-2 mt-3 text-center">' +
+                  '<div class="bg-slate-950/70 border border-white/10 rounded-xl p-2">' +
+                    '<p class="text-[10px] uppercase tracking-wider text-slate-400">Distancia</p>' +
+                    '<p class="text-sm font-extrabold text-emerald-400 tabular-nums">' + escapeHtml(formatNumber(r.distanceKm)) + ' km</p>' +
+                  '</div>' +
+                  '<div class="bg-slate-950/70 border border-white/10 rounded-xl p-2">' +
+                    '<p class="text-[10px] uppercase tracking-wider text-slate-400">Tiempo</p>' +
+                    '<p class="text-sm font-extrabold text-cyan-300 tabular-nums">' + escapeHtml(formatNumber(r.durationMin)) + ' min</p>' +
+                  '</div>' +
+                  '<div class="bg-slate-950/70 border border-white/10 rounded-xl p-2">' +
+                    '<p class="text-[10px] uppercase tracking-wider text-slate-400">Ritmo</p>' +
+                    '<p class="text-xs font-extrabold text-indigo-300 tabular-nums mt-0.5">' + escapeHtml(pace) + '</p>' +
+                  '</div>' +
+                '</div>' +
+                (r.note ? '<p class="text-xs text-slate-300 mt-2.5">' + escapeHtml(r.note) + '</p>' : '') +
+              '</div>' +
+              '<p class="text-[11px] text-slate-400 mt-3 pt-2 border-t border-white/10">Registrado: ' + escapeHtml(formatDateTime(r.createdAt)) + '</p>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      /* ---------------- Render Tab 4: Libros Leídos ---------------- */
+      function renderBookStarsSelector() {
+        document.querySelectorAll('.book-star-btn').forEach(function (btn) {
+          var val = Number(btn.getAttribute('data-star'));
+          btn.className = val <= bookFormRating
+            ? 'book-star-btn text-xl text-amber-400 hover:scale-110 transition cursor-pointer'
+            : 'book-star-btn text-xl text-slate-700 hover:scale-110 transition cursor-pointer';
+        });
+        document.getElementById('bookRatingLabel').textContent = bookFormRating + '/5';
+      }
+
+      function getBookFinishYear(book) {
+        if (!book || !book.endDate || !/^\d{4}-\d{2}-\d{2}$/.test(book.endDate)) return null;
+        return Number(book.endDate.slice(0, 4));
+      }
+
+      function renderBooks() {
+        var books = Array.isArray(state.books) ? state.books : [];
+        var finishedThisYear = 0;
+        var readingCount = 0;
+        var totalDaysSum = 0;
+        var finishedWithDays = 0;
+        var yearsSet = {};
+
+        for (var i = 0; i < books.length; i++) {
+          var b = books[i];
+          var endYr = getBookFinishYear(b);
+          if (endYr !== null) {
+            yearsSet[endYr] = true;
+            if (endYr === CURRENT_YEAR) finishedThisYear++;
+            var dCount = daysBetween(b.startDate, b.endDate);
+            if (dCount !== null) {
+              totalDaysSum += dCount;
+              finishedWithDays++;
+            }
+          } else {
+            readingCount++;
+          }
+        }
+
+        document.getElementById('kpiBooksThisYear').textContent = String(finishedThisYear);
+        document.getElementById('kpiBooksYearLabel').textContent = 'Terminados en ' + CURRENT_YEAR;
+        document.getElementById('kpiBooksTotal').textContent = String(books.length);
+        document.getElementById('kpiBooksReading').textContent = String(readingCount);
+        document.getElementById('kpiBooksAvgDays').textContent = finishedWithDays > 0
+          ? Math.round(totalDaysSum / finishedWithDays) + ' d'
+          : '--';
+        document.getElementById('badgeBooksCount').textContent = String(finishedThisYear);
+
+        /* Actualizar selector de años */
+        var yearSelect = document.getElementById('bookYearFilter');
+        var years = Object.keys(yearsSet).map(Number).sort(function (a, b) { return b - a; });
+        var optionsHtml = '<option value="ALL">Todos los años</option>';
+        for (var y = 0; y < years.length; y++) {
+          optionsHtml += '<option value="' + years[y] + '"' + (String(years[y]) === String(bookYearFilter) ? ' selected' : '') + '>' + years[y] + '</option>';
+        }
+        yearSelect.innerHTML = optionsHtml;
+        if (bookYearFilter !== 'ALL' && !yearsSet[bookYearFilter]) {
+          bookYearFilter = 'ALL';
+          yearSelect.value = 'ALL';
+        }
+
+        var q = bookSearch.trim().toLowerCase();
+        var visible = books.filter(function (b) {
+          var endYr = getBookFinishYear(b);
+          if (bookFilter === 'THIS_YEAR' && endYr !== CURRENT_YEAR) return false;
+          if (bookFilter === 'READING' && endYr !== null) return false;
+          if (bookFilter === 'PREV_YEARS' && (endYr === null || endYr >= CURRENT_YEAR)) return false;
+          if (bookYearFilter !== 'ALL' && String(endYr) !== String(bookYearFilter)) return false;
+          if (q) {
+            var hay = ((b.title || '') + ' ' + (b.author || '') + ' ' + (b.notes || '')).toLowerCase();
+            if (hay.indexOf(q) === -1) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('bookFilterCount').textContent = visible.length + ' de ' + books.length;
+
+        var listEl = document.getElementById('booksList');
+        if (!listEl) return;
+
+        if (visible.length === 0) {
+          listEl.innerHTML = '<div class="col-span-full glass-panel rounded-2xl p-8 text-center text-sm text-slate-400">No hay libros registrados para este filtro.</div>';
+          return;
+        }
+
+        listEl.innerHTML = visible.map(function (b) {
+          var isFinished = Boolean(b.endDate);
+          var days = isFinished ? daysBetween(b.startDate, b.endDate) : null;
+          var stars = '';
+          var rating = Math.max(1, Math.min(5, Number(b.rating || 5)));
+          for (var s = 1; s <= 5; s++) {
+            stars += '<span class="' + (s <= rating ? 'text-amber-400' : 'text-slate-700') + '">★</span>';
+          }
+
+          var cardBorder = isFinished
+            ? 'border-purple-500/40 bg-purple-950/15'
+            : 'border-cyan-500/40 bg-cyan-950/15';
+          var statusBadge = isFinished
+            ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-purple-500/20 text-purple-300 border border-purple-400/30">Terminado</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-400/30">En lectura</span>';
+
+          return (
+            '<article class="glass-panel rounded-2xl p-4 border ' + cardBorder + ' print-card flex flex-col justify-between">' +
+              '<div>' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="min-w-0">' +
+                    statusBadge +
+                    '<h3 class="text-base font-extrabold text-white mt-2 leading-snug">' + escapeHtml(b.title) + '</h3>' +
+                    (b.author ? '<p class="text-xs text-slate-400 mt-0.5">' + escapeHtml(b.author) + '</p>' : '') +
+                  '</div>' +
+                  '<button type="button" data-delete-book-id="' + escapeHtml(b.id) + '" class="px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-300 border border-rose-500/30 text-xs font-semibold hover:bg-rose-500/25 transition cursor-pointer shrink-0 no-print">Eliminar</button>' +
+                '</div>' +
+
+                '<div class="grid grid-cols-2 gap-2 mt-3 text-xs">' +
+                  '<div class="bg-slate-950/70 border border-white/10 rounded-xl p-2">' +
+                    '<p class="text-[10px] uppercase tracking-wider text-slate-400">Inicio</p>' +
+                    '<p class="font-bold text-slate-100 mt-0.5">' + escapeHtml(formatShortDate(b.startDate)) + '</p>' +
+                  '</div>' +
+                  '<div class="bg-slate-950/70 border border-white/10 rounded-xl p-2">' +
+                    '<p class="text-[10px] uppercase tracking-wider text-slate-400">Fin</p>' +
+                    '<p class="font-bold ' + (isFinished ? 'text-purple-300' : 'text-cyan-300') + ' mt-0.5">' + (isFinished ? escapeHtml(formatShortDate(b.endDate)) : 'En curso') + '</p>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="flex items-center justify-between mt-3 text-xs">' +
+                  '<div class="text-sm tracking-wide" title="Calificación">' + stars + '</div>' +
+                  (days !== null ? '<span class="font-semibold text-emerald-400">' + days + ' día' + (days === 1 ? '' : 's') + '</span>' : '') +
+                '</div>' +
+
+                (b.notes ? '<p class="text-xs text-slate-300 mt-2.5 bg-slate-950/50 border border-white/5 rounded-lg p-2">' + escapeHtml(b.notes) + '</p>' : '') +
+              '</div>' +
+
+              (!isFinished
+                ? '<div class="mt-3 pt-3 border-t border-white/10 no-print">' +
+                    '<button type="button" data-finish-book-id="' + escapeHtml(b.id) + '" class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-purple-500 to-cyan-500 text-slate-950 text-xs font-bold hover:opacity-95 transition cursor-pointer">Marcar terminado hoy</button>' +
+                  '</div>'
+                : '') +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function renderAll() {
+        renderTabs();
+        renderWeeklyKPIs();
+        renderWeeklyList();
+        renderSpecialDeposits();
+        renderRuns();
+        renderBooks();
+        updateCloudBadge();
+      }
+
+      function downloadFile(content, filename, mimeType) {
+        var blob = new Blob([content], { type: mimeType });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      /* ---------------- Event Listeners ---------------- */
+      document.querySelectorAll('.main-tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          currentTab = btn.getAttribute('data-tab');
+          renderTabs();
+        });
+      });
+
+      /* Tab 1: Recordatorios y .ics */
+      document.getElementById('inputStartDate').addEventListener('change', function (e) {
+        if (!e.target.value) return;
+        state.startDate = e.target.value;
+        state.weeks = buildProgressiveWeeks(state.startDate, state.weeks);
+        saveState();
+        renderWeeklyList();
+        showToast('Fecha de inicio actualizada.');
+      });
+
+      document.getElementById('inputReminderDay').addEventListener('change', function (e) {
+        state.reminderDay = Number(e.target.value);
+        saveState();
+      });
+
+      document.getElementById('inputReminderTime').addEventListener('change', function (e) {
+        state.reminderTime = e.target.value || '09:00';
+        saveState();
+      });
+
+      document.getElementById('btnTestNotify').addEventListener('click', function () {
+        if (!('Notification' in window)) {
+          showToast('Tu navegador no soporta notificaciones.');
+          return;
+        }
+        if (Notification.permission === 'granted') {
+          new Notification('Ahorro Semanal', { body: 'Recordatorio de prueba funcionando correctamente.' });
+          showToast('Notificación enviada.');
+        } else {
+          Notification.requestPermission().then(function (perm) {
+            if (perm === 'granted') {
+              new Notification('Ahorro Semanal', { body: 'Notificaciones activadas correctamente.' });
+              showToast('Notificaciones activadas.');
+            } else {
+              showToast('Permiso de notificaciones no concedido.');
+            }
+          });
+        }
+      });
+
+      document.getElementById('btnExportICS').addEventListener('click', function () {
+        var timeParts = (state.reminderTime || '09:00').split(':').map(Number);
+        var hStr = pad(isFinite(timeParts[0]) ? timeParts[0] : 9);
+        var mStr = pad(isFinite(timeParts[1]) ? timeParts[1] : 0);
+        var endHStr = pad(((isFinite(timeParts[0]) ? timeParts[0] : 9) + 1) % 24);
+
+        var events = state.weeks.map(function (w) {
+          var compact = w.scheduledDate.replace(/-/g, '');
+          var dtStart = compact + 'T' + hStr + mStr + '00';
+          var dtEnd = compact + 'T' + endHStr + mStr + '00';
+          return [
+            'BEGIN:VEVENT',
+            'UID:ahorro-52bs-s' + w.number + '-' + compact + '@local',
+            'DTSTAMP:' + dtStart + 'Z',
+            'DTSTART:' + dtStart,
+            'DTEND:' + dtEnd,
+            'SUMMARY:Ahorro Semana ' + w.number + ' (' + formatAmount(w.amount, 'Bs') + ')',
+            'DESCRIPTION:' + w.dayRange + '. Cuota: ' + formatAmount(w.amount, 'Bs') + '. Acumulado esperado: ' + formatAmount(w.cumulativeExpected, 'Bs') + '.',
+            'END:VEVENT'
+          ].join('\r\n');
+        });
+
+        var ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Ahorro Semanal 52 Bs//ES',
+          'CALSCALE:GREGORIAN',
+          events.join('\r\n'),
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        downloadFile(ics, 'reto-ahorro-52-semanas-bs.ics', 'text/calendar;charset=utf-8');
+        showToast('Calendario .ics descargado con las 52 semanas.');
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          weeklyFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(function (b) {
+            var active = b.getAttribute('data-filter') === weeklyFilter;
+            b.className = active
+              ? 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 transition cursor-pointer'
+              : 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+          });
+          renderWeeklyList();
+        });
+      });
+
+      document.getElementById('weeklySearchInput').addEventListener('input', function (e) {
+        weeklySearch = e.target.value;
+        renderWeeklyList();
+      });
+
+      document.getElementById('btnGoPending').addEventListener('click', function () {
+        var next = state.weeks.find(function (w) { return getWeekStatus(w) !== 'completed'; });
+        if (!next) {
+          showToast('¡Felicidades! Todas las semanas están completadas.');
+          return;
+        }
+        weeklyFilter = 'all';
+        weeklySearch = '';
+        document.getElementById('weeklySearchInput').value = '';
+        document.querySelectorAll('.filter-btn').forEach(function (b) {
+          var active = b.getAttribute('data-filter') === 'all';
+          b.className = active
+            ? 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 transition cursor-pointer'
+            : 'filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+        });
+        renderWeeklyList();
+        var el = document.getElementById('week-card-' + next.number);
+        if (el) {
+          el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          el.classList.add('ring-2', 'ring-cyan-400');
+          setTimeout(function () { el.classList.remove('ring-2', 'ring-cyan-400'); }, 1800);
+        }
+      });
+
+      document.getElementById('weeklyList').addEventListener('click', function (e) {
+        var partialBtn = e.target.closest('[data-open-partial-idx]');
+        if (partialBtn) {
+          openPartialModal(Number(partialBtn.getAttribute('data-open-partial-idx')));
+          return;
+        }
+
+        var checkBtn = e.target.closest('[data-check-idx]');
+        if (checkBtn) {
+          var idx = Number(checkBtn.getAttribute('data-check-idx'));
+          var w = state.weeks[idx];
+          if (!w) return;
+          var status = getWeekStatus(w);
+
+          if (status !== 'completed') {
+            var rest = Math.max(0, w.amount - getWeekPaid(w));
+            if (rest > 0) {
+              w.payments.push({
+                id: 'pm-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+                amount: Math.round(rest * 100) / 100,
+                date: new Date().toISOString(),
+                note: w.payments.length > 0 ? 'Saldo completado' : 'Pago completo'
+              });
+            }
+            w.checked = true;
+            w.checkedAt = new Date().toISOString();
+            saveState();
+            renderWeeklyKPIs();
+            renderWeeklyList();
+            showToast('Semana ' + w.number + ' (' + formatAmount(w.amount, 'Bs') + ') completada.');
+          } else {
+            if (w.payments && w.payments.length > 0) {
+              pendingUncheckWeekIdx = idx;
+              document.getElementById('uncheckConfirmDesc').textContent =
+                'La Semana ' + w.number + ' tiene ' + w.payments.length + ' registro(s) por ' + formatAmount(getWeekPaid(w), 'Bs') + '. ¿Deseas desmarcarla y borrar sus abonos?';
+              document.getElementById('uncheckConfirmModal').classList.remove('hidden');
+            } else {
+              w.checked = false;
+              w.checkedAt = null;
+              saveState();
+              renderWeeklyKPIs();
+              renderWeeklyList();
+            }
+          }
+        }
+      });
+
+      document.getElementById('weeklyList').addEventListener('input', function (e) {
+        if (!e.target.hasAttribute('data-note-idx')) return;
+        var idx = Number(e.target.getAttribute('data-note-idx'));
+        if (state.weeks[idx]) {
+          state.weeks[idx].note = e.target.value;
+          saveState();
+        }
+      });
+
+      document.getElementById('btnCancelUncheck').addEventListener('click', function () {
+        pendingUncheckWeekIdx = null;
+        document.getElementById('uncheckConfirmModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnConfirmUncheck').addEventListener('click', function () {
+        if (pendingUncheckWeekIdx !== null && state.weeks[pendingUncheckWeekIdx]) {
+          var w = state.weeks[pendingUncheckWeekIdx];
+          w.payments = [];
+          w.checked = false;
+          w.checkedAt = null;
+          saveState();
+          renderWeeklyKPIs();
+          renderWeeklyList();
+          showToast('Semana ' + w.number + ' desmarcada.');
+        }
+        pendingUncheckWeekIdx = null;
+        document.getElementById('uncheckConfirmModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnClosePartialModal').addEventListener('click', closePartialModal);
+
+      document.querySelectorAll('.partial-preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('partialAmountInput').value = btn.getAttribute('data-partial-preset');
+          document.getElementById('partialAmountInput').focus();
+        });
+      });
+
+      document.getElementById('btnPresetRemaining').addEventListener('click', function () {
+        if (activePartialWeekIdx === null) return;
+        var w = state.weeks[activePartialWeekIdx];
+        if (!w) return;
+        var rest = Math.max(0, w.amount - getWeekPaid(w));
+        document.getElementById('partialAmountInput').value = rest > 0 ? rest : '';
+        document.getElementById('partialAmountInput').focus();
+      });
+
+      document.getElementById('partialPaymentForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (activePartialWeekIdx === null) return;
+        var w = state.weeks[activePartialWeekIdx];
+        if (!w) return;
+        var amount = parseFloat(document.getElementById('partialAmountInput').value);
+        var note = document.getElementById('partialNoteInput').value.trim();
+
+        if (!isFinite(amount) || amount <= 0) {
+          showToast('Ingresa un monto válido mayor a 0.');
+          return;
+        }
+
+        w.payments.push({
+          id: 'pm-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+          amount: Math.round(amount * 100) / 100,
+          date: new Date().toISOString(),
+          note: note
+        });
+        syncWeekFlags(w);
+        saveState();
+        document.getElementById('partialAmountInput').value = '';
+        document.getElementById('partialNoteInput').value = '';
+        renderPartialModal();
+        renderWeeklyKPIs();
+        renderWeeklyList();
+        showToast('Abono de ' + formatAmount(amount, 'Bs') + ' registrado en Semana ' + w.number + '.');
+      });
+
+      document.getElementById('partialHistoryList').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-delete-payment-id]');
+        if (!btn || activePartialWeekIdx === null) return;
+        var w = state.weeks[activePartialWeekIdx];
+        if (!w) return;
+        var pid = btn.getAttribute('data-delete-payment-id');
+        w.payments = w.payments.filter(function (p) { return p.id !== pid; });
+        syncWeekFlags(w);
+        saveState();
+        renderPartialModal();
+        renderWeeklyKPIs();
+        renderWeeklyList();
+        showToast('Abono eliminado.');
+      });
+
+      /* Tab 2: Ahorro Especial */
+      document.querySelectorAll('.preset-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('specialCurrency').value = btn.getAttribute('data-preset-currency');
+          document.getElementById('specialAmount').value = btn.getAttribute('data-preset-amount');
+          document.getElementById('specialAmount').focus();
+        });
+      });
+
+      document.getElementById('specialDepositForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var currency = document.getElementById('specialCurrency').value === 'Bs' ? 'Bs' : 'USD';
+        var amount = parseFloat(document.getElementById('specialAmount').value);
+        var note = document.getElementById('specialNote').value.trim();
+
+        if (!isFinite(amount) || amount <= 0) {
+          showToast('Ingresa un monto válido mayor a 0.');
+          return;
+        }
+
+        state.specialDeposits.unshift({
+          id: 'sp-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+          currency: currency,
+          amount: Math.round(amount * 100) / 100,
+          note: note,
+          checked: true,
+          checkedAt: new Date().toISOString()
+        });
+        saveState();
+        document.getElementById('specialAmount').value = '';
+        document.getElementById('specialNote').value = '';
+        renderSpecialDeposits();
+        showToast('Depósito especial de ' + formatAmount(amount, currency) + ' registrado.');
+      });
+
+      document.querySelectorAll('.special-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          specialFilter = btn.getAttribute('data-special-filter');
+          document.querySelectorAll('.special-filter-btn').forEach(function (b) {
+            var active = b.getAttribute('data-special-filter') === specialFilter;
+            b.className = active
+              ? 'special-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 transition cursor-pointer'
+              : 'special-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+          });
+          renderSpecialDeposits();
+        });
+      });
+
+      document.getElementById('specialSearchInput').addEventListener('input', function (e) {
+        specialSearch = e.target.value;
+        renderSpecialDeposits();
+      });
+
+      document.getElementById('specialTableBody').addEventListener('change', function (e) {
+        var target = e.target;
+        if (!target.hasAttribute('data-special-check-id')) return;
+        var id = target.getAttribute('data-special-check-id');
+        var item = state.specialDeposits.find(function (d) { return d.id === id; });
+        if (!item) return;
+        item.checked = target.checked;
+        item.checkedAt = new Date().toISOString();
+        saveState();
+        renderSpecialDeposits();
+        showToast(item.checked ? 'Depósito marcado con fecha y hora actualizada.' : 'Depósito desmarcado.');
+      });
+
+      document.getElementById('specialTableBody').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-special-delete-id]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-special-delete-id');
+        var item = state.specialDeposits.find(function (d) { return d.id === id; });
+        if (!item) return;
+        pendingDeleteSpecialId = id;
+        document.getElementById('deleteSpecialDesc').textContent =
+          'Se eliminará el depósito de ' + formatAmount(item.amount, item.currency) +
+          (item.note ? ' ("' + item.note + '")' : '') + '.';
+        document.getElementById('deleteSpecialModal').classList.remove('hidden');
+      });
+
+      document.getElementById('btnCancelDeleteSpecial').addEventListener('click', function () {
+        pendingDeleteSpecialId = null;
+        document.getElementById('deleteSpecialModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnConfirmDeleteSpecial').addEventListener('click', function () {
+        if (pendingDeleteSpecialId) {
+          state.specialDeposits = state.specialDeposits.filter(function (d) { return d.id !== pendingDeleteSpecialId; });
+          saveState();
+          renderSpecialDeposits();
+          showToast('Depósito especial eliminado.');
+        }
+        pendingDeleteSpecialId = null;
+        document.getElementById('deleteSpecialModal').classList.add('hidden');
+      });
+
+      /* Tab 3: Trote Semanal */
+      var runDateInput = document.getElementById('runDate');
+      var runDistanceInput = document.getElementById('runDistance');
+      var runMinutesInput = document.getElementById('runMinutes');
+      var runDoneFields = document.getElementById('runDoneFields');
+      var runSkippedFields = document.getElementById('runSkippedFields');
+      var runNoteLabel = document.getElementById('runNoteLabel');
+      var runLivePacePreview = document.getElementById('runLivePacePreview');
+      var btnRunModeDone = document.getElementById('btnRunModeDone');
+      var btnRunModeSkipped = document.getElementById('btnRunModeSkipped');
+
+      runDateInput.value = getDefaultStartDate();
+
+      function updateLivePacePreview() {
+        if (runMode === 'SKIPPED') {
+          runLivePacePreview.classList.add('hidden');
+          return;
+        }
+        runLivePacePreview.classList.remove('hidden');
+        var d = parseFloat(runDistanceInput.value);
+        var m = parseFloat(runMinutesInput.value);
+        runLivePacePreview.textContent = 'Ritmo: ' + formatPace(m, d);
+      }
+
+      function setRunMode(mode) {
+        runMode = mode;
+        if (mode === 'DONE') {
+          btnRunModeDone.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition cursor-pointer';
+          btnRunModeSkipped.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+          runDoneFields.classList.remove('hidden');
+          runSkippedFields.classList.add('hidden');
+          runNoteLabel.textContent = 'Nota (ruta, clima, energía...)';
+        } else {
+          btnRunModeDone.className = 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-300 hover:text-white transition cursor-pointer';
+          btnRunModeSkipped.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition cursor-pointer';
+          runDoneFields.classList.add('hidden');
+          runSkippedFields.classList.remove('hidden');
+          runNoteLabel.textContent = 'Motivo / Nota';
+        }
+        updateLivePacePreview();
+      }
+
+      btnRunModeDone.addEventListener('click', function () { setRunMode('DONE'); });
+      btnRunModeSkipped.addEventListener('click', function () { setRunMode('SKIPPED'); });
+      runDistanceInput.addEventListener('input', updateLivePacePreview);
+      runMinutesInput.addEventListener('input', updateLivePacePreview);
+
+      document.querySelectorAll('.skip-reason-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('runNote').value = btn.getAttribute('data-skip-reason');
+          document.getElementById('runNote').focus();
+        });
+      });
+
+      document.getElementById('runForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var date = runDateInput.value || getDefaultStartDate();
+        var note = document.getElementById('runNote').value.trim();
+
+        if (!Array.isArray(state.runs)) state.runs = [];
+
+        if (runMode === 'SKIPPED') {
+          state.runs.unshift({
+            id: 'rn-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+            date: date,
+            skipped: true,
+            distanceKm: 0,
+            durationMin: 0,
+            note: note || 'No pude esta semana',
+            createdAt: new Date().toISOString()
+          });
+          showToast('Semana marcada como "No pude esta semana".');
+        } else {
+          var dist = parseFloat(runDistanceInput.value);
+          var mins = parseFloat(runMinutesInput.value);
+          if (!isFinite(dist) || dist <= 0 || !isFinite(mins) || mins <= 0) {
+            showToast('Ingresa distancia (km) y tiempo (minutos) válidos.');
+            return;
+          }
+          state.runs.unshift({
+            id: 'rn-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+            date: date,
+            skipped: false,
+            distanceKm: Math.round(dist * 100) / 100,
+            durationMin: Math.round(mins * 100) / 100,
+            note: note,
+            createdAt: new Date().toISOString()
+          });
+          showToast('Trote de ' + dist + ' km registrado.');
+        }
+
+        saveState();
+        runDistanceInput.value = '';
+        runMinutesInput.value = '';
+        document.getElementById('runNote').value = '';
+        updateLivePacePreview();
+        renderRuns();
+      });
+
+      document.querySelectorAll('.run-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          runFilter = btn.getAttribute('data-run-filter');
+          document.querySelectorAll('.run-filter-btn').forEach(function (b) {
+            var active = b.getAttribute('data-run-filter') === runFilter;
+            b.className = active
+              ? 'run-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-emerald-500 text-slate-950 transition cursor-pointer'
+              : 'run-filter-btn px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+          });
+          renderRuns();
+        });
+      });
+
+      document.getElementById('runSearchInput').addEventListener('input', function (e) {
+        runSearch = e.target.value;
+        renderRuns();
+      });
+
+      document.getElementById('runsList').addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-delete-run-id]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-delete-run-id');
+        var item = (state.runs || []).find(function (r) { return r.id === id; });
+        if (!item) return;
+        pendingDeleteRunId = id;
+        document.getElementById('deleteRunDesc').textContent = item.skipped
+          ? 'Se eliminará el registro de semana saltada (' + formatShortDate(item.date) + ').'
+          : 'Se eliminará el trote de ' + formatNumber(item.distanceKm) + ' km (' + formatShortDate(item.date) + ').';
+        document.getElementById('deleteRunModal').classList.remove('hidden');
+      });
+
+      document.getElementById('btnCancelDeleteRun').addEventListener('click', function () {
+        pendingDeleteRunId = null;
+        document.getElementById('deleteRunModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnConfirmDeleteRun').addEventListener('click', function () {
+        if (pendingDeleteRunId) {
+          state.runs = (state.runs || []).filter(function (r) { return r.id !== pendingDeleteRunId; });
+          saveState();
+          renderRuns();
+          showToast('Registro de trote eliminado.');
+        }
+        pendingDeleteRunId = null;
+        document.getElementById('deleteRunModal').classList.add('hidden');
+      });
+
+      /* Tab 4: Libros Leídos */
+      document.getElementById('bookStartDate').value = getDefaultStartDate();
+      renderBookStarsSelector();
+
+      document.querySelectorAll('.book-star-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bookFormRating = Number(btn.getAttribute('data-star'));
+          renderBookStarsSelector();
+        });
+      });
+
+      document.getElementById('bookForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var title = document.getElementById('bookTitle').value.trim();
+        var author = document.getElementById('bookAuthor').value.trim();
+        var startDate = document.getElementById('bookStartDate').value || getDefaultStartDate();
+        var endDate = document.getElementById('bookEndDate').value || '';
+        var notes = document.getElementById('bookNotes').value.trim();
+
+        if (!title) {
+          showToast('Ingresa el título del libro.');
+          return;
+        }
+        if (endDate && endDate < startDate) {
+          showToast('La fecha de fin no puede ser anterior a la de inicio.');
+          return;
+        }
+
+        if (!Array.isArray(state.books)) state.books = [];
+        state.books.unshift({
+          id: 'bk-' + Date.now() + '-' + Math.floor(Math.random() * 10000),
+          title: title,
+          author: author,
+          startDate: startDate,
+          endDate: endDate,
+          rating: bookFormRating,
+          notes: notes,
+          createdAt: new Date().toISOString()
+        });
+
+        saveState();
+        document.getElementById('bookTitle').value = '';
+        document.getElementById('bookAuthor').value = '';
+        document.getElementById('bookStartDate').value = getDefaultStartDate();
+        document.getElementById('bookEndDate').value = '';
+        document.getElementById('bookNotes').value = '';
+        bookFormRating = 5;
+        renderBookStarsSelector();
+        renderBooks();
+        showToast(endDate ? 'Libro terminado registrado.' : 'Libro agregado en lectura.');
+      });
+
+      document.querySelectorAll('.book-filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          bookFilter = btn.getAttribute('data-book-filter');
+          document.querySelectorAll('.book-filter-btn').forEach(function (b) {
+            var active = b.getAttribute('data-book-filter') === bookFilter;
+            b.className = active
+              ? 'book-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-purple-500 text-slate-950 transition cursor-pointer'
+              : 'book-filter-btn px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition cursor-pointer';
+          });
+          renderBooks();
+        });
+      });
+
+      document.getElementById('bookYearFilter').addEventListener('change', function (e) {
+        bookYearFilter = e.target.value;
+        renderBooks();
+      });
+
+      document.getElementById('bookSearchInput').addEventListener('input', function (e) {
+        bookSearch = e.target.value;
+        renderBooks();
+      });
+
+      document.getElementById('booksList').addEventListener('click', function (e) {
+        var finishBtn = e.target.closest('[data-finish-book-id]');
+        if (finishBtn) {
+          var fid = finishBtn.getAttribute('data-finish-book-id');
+          var fb = (state.books || []).find(function (item) { return item.id === fid; });
+          if (!fb) return;
+          fb.endDate = getDefaultStartDate();
+          saveState();
+          renderBooks();
+          showToast('"' + fb.title + '" marcado como terminado hoy.');
+          return;
+        }
+
+        var delBtn = e.target.closest('[data-delete-book-id]');
+        if (delBtn) {
+          var did = delBtn.getAttribute('data-delete-book-id');
+          var db = (state.books || []).find(function (item) { return item.id === did; });
+          if (!db) return;
+          pendingDeleteBookId = did;
+          document.getElementById('deleteBookDesc').textContent = 'Se eliminará "' + db.title + '" de tu lista de libros.';
+          document.getElementById('deleteBookModal').classList.remove('hidden');
+        }
+      });
+
+      document.getElementById('btnCancelDeleteBook').addEventListener('click', function () {
+        pendingDeleteBookId = null;
+        document.getElementById('deleteBookModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnConfirmDeleteBook').addEventListener('click', function () {
+        if (pendingDeleteBookId) {
+          state.books = (state.books || []).filter(function (b) { return b.id !== pendingDeleteBookId; });
+          saveState();
+          renderBooks();
+          showToast('Libro eliminado.');
+        }
+        pendingDeleteBookId = null;
+        document.getElementById('deleteBookModal').classList.add('hidden');
+      });
+
+      /* Respaldos y utilidades de cabecera */
+      document.getElementById('btnExportJSON').addEventListener('click', function () {
+        downloadFile(JSON.stringify(state, null, 2), 'respaldo-ahorro-semanal-v4.json', 'application/json;charset=utf-8');
+        showToast('Respaldo JSON exportado (4 pestañas).');
+      });
+
+      document.getElementById('inputImportJSON').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          try {
+            var parsed = JSON.parse(String(reader.result));
+            if (!parsed || !Array.isArray(parsed.weeks)) throw new Error('Formato inválido');
+            state = normalizeState(parsed);
+            saveState();
+            renderAll();
+            showToast('Respaldo JSON importado.');
+          } catch (err) {
+            showToast('El archivo JSON no es válido.');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnExportCSV').addEventListener('click', function () {
+        var lines = [
+          'AHORRO SEMANAL (52 SEMANAS EN BS)',
+          'Semana,Rango,Cuota (Bs),Abonado (Bs),Restante (Bs),Estado,Fecha cierre,Abonos,Nota'
+        ];
+        state.weeks.forEach(function (w) {
+          var paid = getWeekPaid(w);
+          var rest = Math.max(0, w.amount - paid);
+          var st = getWeekStatus(w);
+          var stLabel = st === 'completed' ? 'Completada' : (st === 'partial' ? 'Abono parcial' : 'Pendiente');
+          var detail = (w.payments || []).map(function (p) {
+            return p.amount + ' Bs (' + formatDateTime(p.date) + (p.note ? ' - ' + p.note : '') + ')';
+          }).join(' | ').replace(/"/g, '""');
+          lines.push([
+            w.number,
+            '"' + w.dayRange + '"',
+            w.amount,
+            paid,
+            rest,
+            stLabel,
+            w.checkedAt ? '"' + formatDateTime(w.checkedAt) + '"' : '',
+            '"' + detail + '"',
+            '"' + (w.note || '').replace(/"/g, '""') + '"'
+          ].join(','));
+        });
+
+        lines.push('');
+        lines.push('AHORRO ESPECIAL');
+        lines.push('Monto,Moneda,Concepto,Marcado,Fecha y hora');
+        (state.specialDeposits || []).forEach(function (d) {
+          lines.push([
+            d.amount,
+            d.currency,
+            '"' + (d.note || '').replace(/"/g, '""') + '"',
+            d.checked ? 'Sí' : 'No',
+            d.checkedAt ? '"' + formatDateTime(d.checkedAt) + '"' : ''
+          ].join(','));
+        });
+
+        lines.push('');
+        lines.push('TROTE SEMANAL');
+        lines.push('Fecha,Estado,Distancia (km),Tiempo (min),Ritmo (min/km),Nota / Motivo,Registrado');
+        (state.runs || []).forEach(function (r) {
+          lines.push([
+            r.date,
+            r.skipped ? 'No pude esta semana' : 'Completado',
+            r.skipped ? 0 : r.distanceKm,
+            r.skipped ? 0 : r.durationMin,
+            r.skipped ? '' : '"' + formatPace(r.durationMin, r.distanceKm) + '"',
+            '"' + (r.note || '').replace(/"/g, '""') + '"',
+            r.createdAt ? '"' + formatDateTime(r.createdAt) + '"' : ''
+          ].join(','));
+        });
+
+        lines.push('');
+        lines.push('LIBROS LEIDOS');
+        lines.push('Titulo,Autor,Estado,Fecha inicio,Fecha fin,Dias,Calificacion,Notas');
+        (state.books || []).forEach(function (b) {
+          var isFin = Boolean(b.endDate);
+          var d = isFin ? daysBetween(b.startDate, b.endDate) : '';
+          lines.push([
+            '"' + (b.title || '').replace(/"/g, '""') + '"',
+            '"' + (b.author || '').replace(/"/g, '""') + '"',
+            isFin ? 'Terminado' : 'En lectura',
+            b.startDate || '',
+            b.endDate || '',
+            d === null ? '' : d,
+            b.rating || 5,
+            '"' + (b.notes || '').replace(/"/g, '""') + '"'
+          ].join(','));
+        });
+
+        downloadFile('\uFEFF' + lines.join('\r\n'), 'ahorro-semanal-completo.csv', 'text/csv;charset=utf-8;');
+        showToast('Archivo CSV exportado (4 pestañas).');
+      });
+
+      document.getElementById('btnPrint').addEventListener('click', function () {
+        window.print();
+      });
+
+      document.getElementById('btnResetAllModal').addEventListener('click', function () {
+        document.getElementById('resetModal').classList.remove('hidden');
+      });
+
+      document.getElementById('btnCancelReset').addEventListener('click', function () {
+        document.getElementById('resetModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnConfirmReset').addEventListener('click', function () {
+        state = createInitialState();
+        saveState();
+        document.getElementById('resetModal').classList.add('hidden');
+        renderAll();
+        showToast('Todos los datos fueron reiniciados.');
+      });
+
+      /* Modal Config. Nube (Firebase Firestore) */
+      document.getElementById('btnOpenCloudModal').addEventListener('click', function () {
+        var saved = getSavedCloudSettings();
+        if (saved) {
+          document.getElementById('cloudDocId').value = saved.docId || 'principal';
+          document.getElementById('cloudConfigInput').value = JSON.stringify(saved.config || {}, null, 2);
+        }
+        updateCloudBadge();
+        document.getElementById('cloudModal').classList.remove('hidden');
+      });
+
+      document.getElementById('btnCloseCloudModal').addEventListener('click', function () {
+        document.getElementById('cloudModal').classList.add('hidden');
+      });
+
+      document.getElementById('btnSaveCloudConfig').addEventListener('click', function () {
+        var raw = document.getElementById('cloudConfigInput').value.trim();
+        var docId = document.getElementById('cloudDocId').value.trim() || 'principal';
+        if (!raw) {
+          showToast('Pega tu firebaseConfig en formato JSON.');
+          return;
+        }
+        try {
+          var cfg = JSON.parse(raw);
+          connectCloud(cfg, docId, false);
+        } catch (err) {
+          showToast('El JSON de firebaseConfig no es válido.');
+        }
+      });
+
+      document.getElementById('btnPushLocalToCloud').addEventListener('click', function () {
+        if (!isCloudConnected) {
+          showToast('Primero conecta tu configuración de Firebase.');
+          return;
+        }
+        pushStateToCloud(false);
+      });
+
+      document.getElementById('btnDisconnectCloud').addEventListener('click', function () {
+        disconnectCloud(true);
+        showToast('Desconectado de la nube. Volviste a modo Local.');
+      });
+
+      /* ---------------- Bloqueo por PIN (1010) ---------------- */
+      var pinLockScreen = document.getElementById('pinLockScreen');
+      var pinInput = document.getElementById('pinInput');
+      var pinError = document.getElementById('pinError');
+      var pinSubmit = document.getElementById('pinSubmit');
+      var btnLockApp = document.getElementById('btnLockApp');
+
+      function applyLockUI(isUnlocked) {
+        if (isUnlocked) {
+          pinLockScreen.classList.add('hidden');
+          pinLockScreen.style.display = 'none';
+        } else {
+          pinLockScreen.classList.remove('hidden');
+          pinLockScreen.style.display = 'flex';
+          setTimeout(function () {
+            pinInput.focus();
+          }, 60);
+        }
+      }
+
+      function syncPinLock() {
+        var isUnlocked = false;
+        try {
+          isUnlocked = sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1';
+        } catch (err) {
+          isUnlocked = false;
+        }
+        applyLockUI(isUnlocked);
+      }
+
+      function verifyPin() {
+        var val = (pinInput.value || '').trim();
+        if (val === ACCESS_PIN) {
+          try {
+            sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
+          } catch (err) {}
+          pinError.classList.add('hidden');
+          pinInput.value = '';
+          applyLockUI(true);
+        } else {
+          pinError.classList.remove('hidden');
+          pinInput.select();
+        }
+      }
+
+      pinSubmit.addEventListener('click', verifyPin);
+      pinInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') verifyPin();
+      });
+      pinInput.addEventListener('input', function () {
+        pinError.classList.add('hidden');
+        if ((pinInput.value || '').trim() === ACCESS_PIN) {
+          verifyPin();
+        }
+      });
+      btnLockApp.addEventListener('click', function () {
+        try {
+          sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+        } catch (err) {}
+        pinInput.value = '';
+        pinError.classList.add('hidden');
+        applyLockUI(false);
+      });
+
+      /* Render inicial inmediato y auto-conexión si ya existe config Firebase */
+      renderAll();
+      syncPinLock();
+
+      var existingCloud = getSavedCloudSettings();
+      if (existingCloud && existingCloud.config) {
+        connectCloud(existingCloud.config, existingCloud.docId || 'principal', true);
+      }
+    });
+  </script>
+</body>
+</html>
